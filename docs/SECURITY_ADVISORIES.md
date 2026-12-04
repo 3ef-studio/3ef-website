@@ -2,7 +2,7 @@
 
 A living record of known dependency/framework advisories against this repo, whether each one actually applies to how the site is built and deployed, and what was done about it. Re-run `pnpm audit` and update this file when dependencies change.
 
-**Last reviewed:** 2026-09-25 (`pnpm audit` against the GitHub Advisory Database).
+**Last reviewed:** 2026-12-04 (`pnpm audit` against the GitHub Advisory Database).
 
 ## Deployment facts the assessment relies on
 
@@ -27,9 +27,39 @@ Patch-level / in-range updates only — no major or minor framework upgrades.
 
 Audit went from 88 findings (2 critical / 48 high) to 39, all of which are listed below.
 
-## Remaining findings
+## Remediated (2026-12-04)
 
-### `next` — 32 advisories requiring a minor upgrade (≥ 16.2.11, or ≥ 16.3.3 for the two criticals)
+| Change | Advisories closed |
+|---|---|
+| `next` 16.0.11 → **16.4.6**, `eslint-config-next` 16.0.0 → 16.4.6 (minor framework upgrade, explicitly approved) | All 32 `next` advisories listed in the 2026-09-25 review, including both criticals (GHSA-2xp9-vwfh-vxw4 image-optimizer RCE, GHSA-p293-qw3h-jr36 Windows RCE) and the RSC DoS pair (GHSA-q4gf-8mx6-v5v3, GHSA-8h8q-6873-q5fj). Also brings in newer `sharp`, which clears the libvips/libheif advisories GHSA-f88m-g3jw-g9cj and GHSA-rgj7-g3m4-5g8c |
+| `react` / `react-dom` 19.2.1 → 19.2.9 (patch) | Keeps React on the 19.2 line; picks up upstream fixes |
+| `zod` 4.1.12 → 4.6.7 (in-range; used only by `/api/subscribe` input validation) | GHSA-mrhx-c7xc-m3w5 (high) |
+| Transitive lockfile refresh: `cross-spawn` 7.0.6 → 7.1.2, `source-map-js` 1.2.1 → 1.3.0, `postcss-selector-parser` (under `postcss-nested`) → 6.1.x | GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh (high), GHSA-68fv-2mgg-jv7q (high). All in build tooling |
+
+16.4.6 was chosen over the then-two-day-old 16.5.0: it is past every fix threshold and had been out for a month. Validation: `pnpm build` (TypeScript included) and `pnpm lint` clean; `pnpm start` smoke check returned 200 for every static, blog, DDE archive, feed, sitemap, `/api/forge` and `/_next/image` route and 404 for an unknown path. The subscribe/confirm/send flows (live Postgres + Resend) were not exercised.
+
+Audit went from 61 findings (5 critical / 22 high) on the actually-installed tree to 5 moderate. (The local `node_modules` was found to be stale at `next` 16.0.7 before this upgrade, which is why it differs from the 39 recorded below for the lockfile.)
+
+## Remaining findings (all moderate, none applicable)
+
+| Package | Via | Advisories | Assessment |
+|---|---|---|---|
+| `uuid` 10.0.0 | `resend` 6.4.2 → `svix` | GHSA-w5hq-g745-h8pq | Only `v3`/`v5`/`v6` with caller-supplied buffers are affected; the app doesn't call uuid and doesn't use svix webhooks. Not applicable. **Fixable** by upgrading `resend` within range (6.41.x drops `svix` entirely), but that changes the live email-sending SDK and can't be verified without sending real mail — left for a separate approved task. |
+| `postcss-selector-parser` 6.0.10 | exact pin inside `@tailwindcss/typography` 0.5.19 (latest) | GHSA-rj75-hqrm-r3gf | Build-time parsing of the site's own CSS. Not applicable. Would need a `pnpm.overrides` entry or an upstream release. |
+| `glob` 10.5.0, `minimatch` 9.0.9 | `tailwindcss` 3 → `sucrase` | GHSA-3g3m-2fjr-6pw4, GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 | Build-time file globbing over repo-controlled patterns. Not applicable. Fixes require major versions (glob 13, minimatch 11) that sucrase doesn't accept; resolves with a Tailwind 4 migration or upstream sucrase update. |
+
+## Recommended follow-up
+
+1. Optional: `resend` 6.4 → 6.41 (closes the `uuid` finding). Treat as HIGH risk (live email path); verify with a test send.
+2. `next` 16.5.x once it has had time to settle; same validation as above.
+
+---
+
+## Historical: findings as of 2026-09-25 (before the 16.4.6 upgrade)
+
+### Remaining findings (2026-09-25)
+
+#### `next` — 32 advisories requiring a minor upgrade (≥ 16.2.11, or ≥ 16.3.3 for the two criticals)
 
 No 16.0.x release contains these fixes. Upgrading to 16.3.x is a **minor framework upgrade** and is HIGH risk under `CLAUDE.md`, so it was not done here; it should be its own approved task (bump `next` + `eslint-config-next` together, full build + manual route check).
 
@@ -57,7 +87,7 @@ No 16.0.x release contains these fixes. Upgrading to 16.3.x is a **minor framewo
 | GHSA-68g3-v927-f742, GHSA-4633-3j49-mh5q — fetch response cache confusion | moderate | Server `fetch` is not cached |
 | GHSA-jcc7-9wpm-mj36 — dev HMR websocket CSRF | low | `next dev` only; don't expose dev server to untrusted networks |
 
-### Transitive dependencies that can't be fixed without upgrading a parent package
+#### Transitive dependencies that can't be fixed without upgrading a parent package
 
 | Package | Via | Advisories | Assessment |
 |---|---|---|---|
@@ -65,7 +95,7 @@ No 16.0.x release contains these fixes. Upgrading to 16.3.x is a **minor framewo
 | `sharp` 0.34.5 | optional dep of `next` (0.35.x out of range) | GHSA-f88m-g3jw-g9cj, GHSA-rgj7-g3m4-5g8c (libvips/libheif) | Only exercised by Next's self-hosted image optimizer, with trusted local images. Not applicable on Vercel; same caveat as the AVIF critical. |
 | `uuid` 10.0.0 | `resend` → `svix` (fix is uuid 11, a major) | GHSA-w5hq-g745-h8pq | Only `v3`/`v5`/`v6` with caller-supplied buffers are affected; the app doesn't call uuid, and Resend's webhook helper (svix) isn't used. Not applicable. Resolves when `resend` updates svix. |
 
-## Recommended follow-up
+### Recommended follow-up (2026-09-25)
 
 1. **Next.js 16.0 → 16.3.x upgrade** (separate, explicitly approved HIGH-risk task). Closes all remaining `next` advisories, including the two criticals and the RSC DoS pair, and pulls in a newer `sharp`.
 2. If hosting ever moves off Vercel, treat that upgrade as urgent: the image-optimizer RCE/DoS and several self-hosted-only advisories would then apply.
