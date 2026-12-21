@@ -183,5 +183,5 @@ No Vercel, env var, database or Resend changes. Each publish triggers one produc
 2. ~~**CONTENT_MODEL.**~~ **Decided 2026-12-21: amend.** Idea Forge is an agent-updated operational page, a named exception to "no automatic pipeline"; the extractor is reviewed once by PR, and updates publish without per-update review. Option E is not used. Amendment added to `docs/CONTENT_MODEL.md` ("Exception: Idea Forge").
 3. ~~**Route.**~~ **Decided 2026-12-21: `/portfolio/idea-forge`**, the site's first per-project page.
    **Link: decided 2026-12-21: add an optional `detailUrl`** to `PortfolioSection`, rendered as a same-tab "See the agents live →" link (`liveUrl` stays for external sites). Existing entries are unaffected.
-4. **Cadence.** Weekly after the review only, or also after refinement passes (fired by hand)?
+4. ~~**Cadence.**~~ **Decided 2026-12-21: weekly only**, Sundays after the review task. Refinement results appear in the next Sunday's publish. No hand-fired publishes after refinement passes.
 5. **Project name.** "Idea Forge" for the public page while the repo stays "Idea Scout" — intended?
