@@ -17,7 +17,7 @@ The agents keep it current: no hand edit after each run.
 | Constraint | Where | Consequence for the design |
 | --- | --- | --- |
 | Idea Scout is **private**; the website is **public** | GitHub | Publishing is a disclosure decision (decided: aggregates plus planned ideas' names and pitches). The owner's rating comments, friction-inbox notes, the weekly question and answer (budget figures), source URLs and unbuilt idea details are private by default. Only an allowlist is published. |
-| "Public content is a deliberate, occasional, human-reviewed extraction … not an automatic pipeline" | `docs/CONTENT_MODEL.md` | Resolved by reviewing the **extractor** once instead of each output: a deterministic script with a field allowlist, reviewed by PR. No LLM writes public prose. Needs an explicit amendment to CONTENT_MODEL.md (Idea Forge is an operational dashboard, not Writing or Build Log). |
+| "Public content is a deliberate, occasional, human-reviewed extraction … not an automatic pipeline" | `docs/CONTENT_MODEL.md` | Resolved by reviewing the **extractor** once instead of each output: a deterministic script with a field allowlist, reviewed by PR. No LLM writes public prose. Amendment decided and added to CONTENT_MODEL.md (Idea Forge is an operational dashboard, not Writing or Build Log). |
 | "Touch only this repository. Never … push … anywhere else." | idea-scout `CLAUDE.md`, both scheduled task prompts | A narrow, named exception for one new pass, by owner-reviewed PR. The weekly run and review pass stay single-repo. |
 | New route = MEDIUM; new external integration / Vercel settings = HIGH | website `CLAUDE.md` | Design avoids any new token, env var or Vercel change. The route itself needs a go-ahead. |
 | DDE precedent: external pipeline output lives in `data/dde/`, read by `lib/newsletter/dde.ts` | website | Same pattern: `data/idea-forge/`, read by `lib/ideaForge.ts`. |
@@ -180,7 +180,7 @@ No Vercel, env var, database or Resend changes. Each publish triggers one produc
 ## Open questions for the owner
 
 1. ~~**Disclosure level.**~~ **Decided 2026-12-21: (b).** Aggregates and agent roster, plus names and one-line pitches of *planned* ideas. Ideas that were only sent or rated are counted, never named.
-2. **CONTENT_MODEL.** OK to amend it so Idea Forge is an agent-updated operational page, an explicit exception to "no automatic pipeline"? Or keep per-update review (Option E)?
+2. ~~**CONTENT_MODEL.**~~ **Decided 2026-12-21: amend.** Idea Forge is an agent-updated operational page, a named exception to "no automatic pipeline"; the extractor is reviewed once by PR, and updates publish without per-update review. Option E is not used. Amendment added to `docs/CONTENT_MODEL.md` ("Exception: Idea Forge").
 3. **Route and link.** `/portfolio/idea-forge` (recommended, the first per-project page) or top-level `/idea-forge`? Reuse `liveUrl` for the link, or add `detailUrl` to the portfolio schema?
 4. **Cadence.** Weekly after the review only, or also after refinement passes (fired by hand)?
 5. **Project name.** "Idea Forge" for the public page while the repo stays "Idea Scout" — intended?
