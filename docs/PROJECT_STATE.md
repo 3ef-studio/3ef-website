@@ -20,6 +20,7 @@ The durable strategy behind that purpose — audiences, project-selection philos
 | `/about` | Site/studio framing + "Forge in Motion" activity feed |
 | `/blog`, `/blog/[slug]` | Writing — the canonical content/publishing surface. Route stays `/blog`; public nav label is "Writing" (changed in Mission 4A). |
 | `/portfolio` | Canonical project showcase (case studies) |
+| `/portfolio/idea-forge` | Idea Forge: live status page for the Idea Scout agents, rendered from an agent-written snapshot. The site's first per-project page. |
 | `/newsletter/domains`, `/domains/[slug]`, `/domains/archive` | DDE weekly newsletter (parked project — see below) |
 | `/newsletter/confirm*` | Double opt-in email verification flow |
 
@@ -49,6 +50,14 @@ DDE was the most actively developed feature in this repo's recent history (weekl
 - Resend (verification + DDE digest emails)
 
 Plausible Analytics was removed (deliberately, no replacement implemented) — see `docs/INTEGRATIONS.md`'s Removed section. The site currently has no analytics/tracking of any kind.
+
+## Idea Forge status: **WEBSITE SIDE BUILT, PUBLISHING NOT YET AUTOMATED**
+
+- `/portfolio/idea-forge` renders `data/idea-forge/snapshot.json` through `lib/ideaForge.ts` (zod schema; an invalid file fails the build so the last good deployment stays live). The page re-renders daily (`revalidate`) so its staleness note works between publishes.
+- `lib/portfolio.ts` gained an optional `detailUrl` / `detailLabel` (internal, same-tab link); the new "Idea Forge" entry uses it.
+- It is the one named exception to the "no automatic pipeline" rule in `docs/CONTENT_MODEL.md`.
+- The current snapshot is a **hand-generated seed** (2026-12-21). The Idea Scout side (`tools/publish.py`, `PUBLISH.md`, CLAUDE.md exception) and the weekly scheduled publish task are not implemented yet. Design and decisions: `docs/IDEA_FORGE_DESIGN.md`.
+- The page is not in `app/sitemap.xml` (nor is `/portfolio`); left as is.
 
 ## Known parked / historical functionality
 

@@ -27,8 +27,12 @@ export interface PortfolioSection {
   nextSteps?: string[];
   /** Screenshots, diagrams, etc. */
   images?: PortfolioImage[];
-  /** Optional live URL if available */
+  /** Optional live URL if available (external site; opens in a new tab) */
   liveUrl?: string;
+  /** Optional internal page with more detail, e.g. /portfolio/idea-forge (same tab) */
+  detailUrl?: string;
+  /** Link text for detailUrl; defaults to "Read more →" */
+  detailLabel?: string;
 }
 
 export const portfolioSections: PortfolioSection[] = [
@@ -271,6 +275,32 @@ export const portfolioSections: PortfolioSection[] = [
         caption: "csvMend CSV feature overview showing key options.",
       },
     ],
+  },
+  {
+    id: "idea-forge",
+    title: "Idea Forge — Scheduled Agents That Find and Vet Project Ideas",
+    tagline: "A weekly multi-agent loop that scouts, scores, reviews and plans ideas, and learns from my ratings.",
+    summary:
+      "Idea Forge is run by the Idea Scout agents: a Claude Code scheduled task gathers signals with a set of source skills, turns them into candidate project ideas, scores each against a written rubric and delivers the batch as a GitHub issue for me to rate. A separate Review agent gives each batch an independent second opinion, and a Refinement agent deepens the plans I ask for. Ratings feed back into rubric weights and owner-approved lessons.",
+    techStack: [
+      "Claude Code (scheduled tasks)",
+      "Markdown prompts & skills",
+      "Python (standard library) tooling",
+      "GitHub Issues",
+      "JSON data files",
+    ],
+    details: [
+      "Three passes (Scout, Review, Refinement), each a separate session with its own instructions and write limits.",
+      "Source, review and refinement skills, each with its own search and page-fetch budget.",
+      "Deterministic helper scripts check budgets, calibration, lesson provenance and that work actually landed.",
+      "A live status page, updated by the agents after each weekly run.",
+    ],
+    learningFocus: [
+      "How far scheduled agents can be trusted to run unattended, and which controls are enforced versus only instructed.",
+      "Whether an agent's judgment can be calibrated to one person's taste from sparse ratings.",
+    ],
+    detailUrl: "/portfolio/idea-forge",
+    detailLabel: "See the agents live →",
   },
   {
   id: "agentic-experiments",

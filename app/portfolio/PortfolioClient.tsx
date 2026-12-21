@@ -3,6 +3,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { PortfolioSection } from "@/lib/portfolio";
 import {
   Card,
@@ -121,6 +122,17 @@ export default function PortfolioClient({ sections }: PortfolioClientProps) {
                             >
                               Visit live site →
                             </a>
+                          </p>
+                        )}
+
+                        {section.detailUrl && (
+                          <p className="text-sm">
+                            <Link
+                              href={section.detailUrl}
+                              className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                            >
+                              {section.detailLabel ?? "Read more →"}
+                            </Link>
                           </p>
                         )}
 

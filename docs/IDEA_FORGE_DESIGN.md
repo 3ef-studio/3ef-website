@@ -1,6 +1,6 @@
 # Design: Idea Forge — a live page for the Idea Scout agents
 
-Status: **design approved** (2026-12-21; all open questions decided, see the end). Nothing here is implemented. Spans two repositories: `3ef-studio/3ef-website` (public) and `3ef-studio/idea-scout` (private).
+Status: **design approved** (2026-12-21; all open questions decided, see the end). **Website side implemented** (rollout step 2) with a hand-generated seed snapshot; the Idea Scout side and the scheduled publish task are not. Spans two repositories: `3ef-studio/3ef-website` (public) and `3ef-studio/idea-scout` (private).
 
 ## Goal
 
