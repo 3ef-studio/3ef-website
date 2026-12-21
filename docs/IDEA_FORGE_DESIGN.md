@@ -1,6 +1,6 @@
 # Design: Idea Forge — a live page for the Idea Scout agents
 
-Status: **proposal** (2026-12-21). Nothing here is implemented. Spans two repositories: `3ef-studio/3ef-website` (public) and `3ef-studio/idea-scout` (private).
+Status: **design approved** (2026-12-21; all open questions decided, see the end). Nothing here is implemented. Spans two repositories: `3ef-studio/3ef-website` (public) and `3ef-studio/idea-scout` (private).
 
 ## Goal
 
@@ -177,11 +177,11 @@ No Vercel, env var, database or Resend changes. Each publish triggers one produc
 5. **Create the scheduled task**. Check the first two Sunday publishes.
 6. At the week-8 trial decision, decide whether the page continues, freezes as a retrospective (like DDE) or is removed.
 
-## Open questions for the owner
+## Decisions (were open questions)
 
 1. ~~**Disclosure level.**~~ **Decided 2026-12-21: (b).** Aggregates and agent roster, plus names and one-line pitches of *planned* ideas. Ideas that were only sent or rated are counted, never named.
 2. ~~**CONTENT_MODEL.**~~ **Decided 2026-12-21: amend.** Idea Forge is an agent-updated operational page, a named exception to "no automatic pipeline"; the extractor is reviewed once by PR, and updates publish without per-update review. Option E is not used. Amendment added to `docs/CONTENT_MODEL.md` ("Exception: Idea Forge").
 3. ~~**Route.**~~ **Decided 2026-12-21: `/portfolio/idea-forge`**, the site's first per-project page.
    **Link: decided 2026-12-21: add an optional `detailUrl`** to `PortfolioSection`, rendered as a same-tab "See the agents live →" link (`liveUrl` stays for external sites). Existing entries are unaffected.
 4. ~~**Cadence.**~~ **Decided 2026-12-21: weekly only**, Sundays after the review task. Refinement results appear in the next Sunday's publish. No hand-fired publishes after refinement passes.
-5. **Project name.** "Idea Forge" for the public page while the repo stays "Idea Scout" — intended?
+5. ~~**Project name.**~~ **Decided 2026-12-21: "Idea Forge"** is the public name. The repo and agents stay "Idea Scout"; the page header says it is run by the Idea Scout agents, and the portfolio entry is titled "Idea Forge".
