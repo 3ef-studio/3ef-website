@@ -57,7 +57,7 @@ experiments/*      ─┘                                 │
 ### Idea Scout side (PR to idea-scout)
 
 - **`tools/publish.py`** (stdlib only, like `review.py` and `learn.py`). Reads the data files and writes one JSON snapshot to stdout or `--out`. Every field is copied from an explicit allowlist; anything not listed is dropped. Computes derived numbers (averages, agreement series) so the website does no analysis.
-- **`publish.py check`**: validates the snapshot against the schema, re-runs the `learn.py scan` secret check, and rejects URLs, `$` amounts, issue comment text and the owner's account name anywhere in the output.
+- **`publish.py check`**: validates the snapshot against the schema (mirrored from `lib/ideaForge.ts`), and rejects URLs, issue numbers, email addresses, the owner's account name and shell-expansion damage anywhere in the output. Dollar amounts are allowed: planned-idea pitches cite market prices, and the owner's own budget answers are never copied in the first place.
 - **`tests/test_publish.py`**: allowlist tests (a private field added to history.json never reaches the snapshot), plus schema and scan tests.
 - **`PUBLISH.md`**: the pass's whole procedure, in the style of RUN.md and REVIEW.md.
 - **`CLAUDE.md`**: one new section, "If you were started by the publish task", and an amended boundary: *the publish pass may write `data/idea-forge/` in `3ef-studio/3ef-website`, and nothing else outside this repository.*
