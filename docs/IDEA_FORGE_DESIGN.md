@@ -181,6 +181,7 @@ No Vercel, env var, database or Resend changes. Each publish triggers one produc
 
 1. ~~**Disclosure level.**~~ **Decided 2026-12-21: (b).** Aggregates and agent roster, plus names and one-line pitches of *planned* ideas. Ideas that were only sent or rated are counted, never named.
 2. ~~**CONTENT_MODEL.**~~ **Decided 2026-12-21: amend.** Idea Forge is an agent-updated operational page, a named exception to "no automatic pipeline"; the extractor is reviewed once by PR, and updates publish without per-update review. Option E is not used. Amendment added to `docs/CONTENT_MODEL.md` ("Exception: Idea Forge").
-3. **Route and link.** `/portfolio/idea-forge` (recommended, the first per-project page) or top-level `/idea-forge`? Reuse `liveUrl` for the link, or add `detailUrl` to the portfolio schema?
+3. ~~**Route.**~~ **Decided 2026-12-21: `/portfolio/idea-forge`**, the site's first per-project page.
+   **Link (open):** `liveUrl` renders as "Visit live site →" in a new tab, which is wrong for an internal page. Recommended: add an optional `detailUrl` to `PortfolioSection`, rendered as a same-tab "See the agents live →" link.
 4. **Cadence.** Weekly after the review only, or also after refinement passes (fired by hand)?
 5. **Project name.** "Idea Forge" for the public page while the repo stays "Idea Scout" — intended?
