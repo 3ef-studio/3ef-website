@@ -1,0 +1,575 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-21T19:11:40Z",
+  "source_commit": "3809426",
+  "trial": {
+    "label": "Trial",
+    "week": 3,
+    "of": 8
+  },
+  "passes": [
+    {
+      "id": "scout",
+      "name": "Scout",
+      "cadence": "Weekly, Sunday evening",
+      "summary": "Gathers signals with source skills, turns them into 5-8 candidate ideas, checks each against existing tools and the owner's past work, scores it on a written rubric and delivers the batch for rating. Writes a plan for any idea the owner approves.",
+      "writes": "Idea history, skill stats, health readout, plans, rubric weights"
+    },
+    {
+      "id": "review",
+      "name": "Review",
+      "cadence": "Weekly, about 2 hours after the Scout",
+      "summary": "Gives each batch an independent, skeptical second opinion: first without seeing the Scout's scores, then reconciling with them. Recommends pass, defer, investigate, plan or consolidate for each idea.",
+      "writes": "Its own review records, kept apart from the owner's ratings"
+    },
+    {
+      "id": "refine",
+      "name": "Refinement",
+      "cadence": "On demand, when the owner comments on a plan",
+      "summary": "Researches the owner's questions about a plan, revises the plan with a decisions table and ends with go, no-go or one cheap experiment. Never starts building.",
+      "writes": "Plans and refinement records"
+    }
+  ],
+  "skills": [
+    {
+      "name": "competitive-review",
+      "group": "review",
+      "description": "Judges existing alternatives, including open-source projects and platform built-ins, and whether an idea's remaining difference is durable or just a missing feature.",
+      "budget": null,
+      "budget_note": "Most of the per-idea budget (2 searches, 3 fetches, shared with critical-review)",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "critical-review",
+      "group": "review",
+      "description": "Challenges whether an idea's problem is real, frequent and well evidenced, and whether the proposed solution addresses it.",
+      "budget": null,
+      "budget_note": "Shares the per-idea budget with competitive-review (2 searches, 3 fetches in all)",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "domain-jump",
+      "group": "source",
+      "description": "Picks one domain the owner has never worked in and studies its workflows and pain points.",
+      "budget": {
+        "searches": 6,
+        "fetches": 6
+      },
+      "budget_note": null,
+      "runs": 3,
+      "last_run": "2026-W51",
+      "avg_rating": 2.17,
+      "rated": 6
+    },
+    {
+      "name": "early-signals",
+      "group": "source",
+      "description": "Finds early launches and fast-growing open-source projects in areas the owner has never worked in.",
+      "budget": {
+        "searches": 5,
+        "fetches": 6
+      },
+      "budget_note": null,
+      "runs": 3,
+      "last_run": "2026-W49f",
+      "avg_rating": 2.69,
+      "rated": 13
+    },
+    {
+      "name": "friction-inbox",
+      "group": "source",
+      "description": "Reads the owner's friction notes (issues labeled inbox) and turns them into signals.",
+      "budget": {
+        "searches": 3,
+        "fetches": 3
+      },
+      "budget_note": null,
+      "runs": 6,
+      "last_run": "2026-W51",
+      "avg_rating": 3.75,
+      "rated": 8
+    },
+    {
+      "name": "interest-deep-dive",
+      "group": "source",
+      "description": "Takes one of the owner's Current interests and studies that community from the inside, through its own forums, tools and data.",
+      "budget": {
+        "searches": 5,
+        "fetches": 6
+      },
+      "budget_note": null,
+      "runs": 2,
+      "last_run": "2026-W50",
+      "avg_rating": 2.75,
+      "rated": 4
+    },
+    {
+      "name": "new-capabilities",
+      "group": "source",
+      "description": "Finds model, API, platform and hardware releases from the last 1–3 months that make new kinds of software possible.",
+      "budget": {
+        "searches": 6,
+        "fetches": 6
+      },
+      "budget_note": null,
+      "runs": 3,
+      "last_run": "2026-W49f",
+      "avg_rating": 2.82,
+      "rated": 11
+    },
+    {
+      "name": "opportunity-synthesis",
+      "group": "review",
+      "description": "Relates a batch to earlier ideas and plans to find complementary ideas, shared capabilities, recurring themes and ideas that should be consolidated.",
+      "budget": null,
+      "budget_note": "The cross-idea budget (3 searches, 4 fetches)",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "paid-workarounds",
+      "group": "source",
+      "description": "Finds what people pay for because no good tool exists: templates, gigs, virtual-assistant tasks and automation recipes.",
+      "budget": {
+        "searches": 5,
+        "fetches": 6
+      },
+      "budget_note": null,
+      "runs": 2,
+      "last_run": "2026-W50b",
+      "avg_rating": 2.83,
+      "rated": 6
+    },
+    {
+      "name": "refine-demand",
+      "group": "refinement",
+      "description": "Uses free keyword and search-interest signals to judge whether people look for a plan's problem, whether interest is growing, and how they phrase it.",
+      "budget": null,
+      "budget_note": "The share of the pass budget the refiner assigns (usually 3 searches and 4 fetches)",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "refine-differentiation",
+      "group": "refinement",
+      "description": "Compares a plan with existing tools to find what it would add, and whether it's a product or a feature of something else.",
+      "budget": null,
+      "budget_note": "The share of the pass budget the refiner assigns (usually 2–3 searches and fetches)",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "refine-experiment",
+      "group": "refinement",
+      "description": "Designs the cheapest test that would settle a plan's most important open decision.",
+      "budget": null,
+      "budget_note": "The share of the pass budget the refiner assigns (usually 1–2 searches and fetches, to check that the test's inputs…",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "refine-feasibility",
+      "group": "refinement",
+      "description": "Checks the data, APIs, hardware and running cost a plan needs against the owner's stated limits.",
+      "budget": null,
+      "budget_note": "The share of the pass budget the refiner assigns (usually 2–3 searches and fetches)",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "refine-frequency",
+      "group": "refinement",
+      "description": "Measures how often a plan's problem really occurs, and to whom, outside research papers and demos.",
+      "budget": null,
+      "budget_note": "The share of the pass budget the refiner assigns (usually 2–3 searches and fetches)",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "refine-generalize",
+      "group": "refinement",
+      "description": "Explores whether a broader or adjacent problem would be a stronger opportunity than the plan's current scope.",
+      "budget": null,
+      "budget_note": "The share of the pass budget the refiner assigns (usually 2–3 searches and fetches)",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "refine-reuse",
+      "group": "refinement",
+      "description": "Finds existing repositories, libraries, datasets and research a plan could build on, and competitors worth learning from.",
+      "budget": null,
+      "budget_note": "The share of the pass budget the refiner assigns (usually 2–3 searches and fetches)",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "research-to-tool",
+      "group": "source",
+      "description": "Finds recent papers and techniques that work but have no usable tool or product yet.",
+      "budget": {
+        "searches": 5,
+        "fetches": 5
+      },
+      "budget_note": null,
+      "runs": 4,
+      "last_run": "2026-W51",
+      "avg_rating": 3.25,
+      "rated": 8
+    },
+    {
+      "name": "review-gaps",
+      "group": "source",
+      "description": "Reads unhappy reviews of the leading tools in one crowded market to find what users keep asking for and nobody delivers.",
+      "budget": {
+        "searches": 5,
+        "fetches": 6
+      },
+      "budget_note": null,
+      "runs": 2,
+      "last_run": "2026-W50",
+      "avg_rating": 2.5,
+      "rated": 6
+    },
+    {
+      "name": "revisit-rejected",
+      "group": "source",
+      "description": "Re-checks ideas the owner rated low to see whether the reason no longer holds.",
+      "budget": {
+        "searches": 4,
+        "fetches": 4
+      },
+      "budget_note": null,
+      "runs": 0,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": 0
+    },
+    {
+      "name": "service-packaging",
+      "group": "source",
+      "description": "Finds recurring knowledge work that people already pay someone to do, and checks whether an agent could deliver it as a reliable service.",
+      "budget": {
+        "searches": 5,
+        "fetches": 6
+      },
+      "budget_note": null,
+      "runs": 2,
+      "last_run": "2026-W50b",
+      "avg_rating": 3.17,
+      "rated": 6
+    },
+    {
+      "name": "strategic-fit",
+      "group": "review",
+      "description": "Judges whether an idea suits this owner's skills, time, budget, interests and goals, and classifies the kind of opportunity it is.",
+      "budget": null,
+      "budget_note": "No searches or fetches",
+      "runs": null,
+      "last_run": null,
+      "avg_rating": null,
+      "rated": null
+    },
+    {
+      "name": "unmet-needs",
+      "group": "source",
+      "description": "Finds people asking for tools that don't exist, recurring complaints, and long-open feature requests.",
+      "budget": {
+        "searches": 6,
+        "fetches": 6
+      },
+      "budget_note": null,
+      "runs": 3,
+      "last_run": "2026-W50b",
+      "avg_rating": 3.25,
+      "rated": 8
+    }
+  ],
+  "totals": {
+    "runs": 10,
+    "ideas_sent": 60,
+    "rated": 54,
+    "awaiting": 6,
+    "plans": 8
+  },
+  "calibration": [
+    {
+      "run": "2026-W49",
+      "date": "2026-11-30",
+      "run_rate": 0.83,
+      "running": 0.83
+    },
+    {
+      "run": "2026-W49b",
+      "date": "2026-11-30",
+      "run_rate": 1.0,
+      "running": 0.92
+    },
+    {
+      "run": "2026-W49c",
+      "date": "2026-12-01",
+      "run_rate": 0.67,
+      "running": 0.83
+    },
+    {
+      "run": "2026-W49d",
+      "date": "2026-12-02",
+      "run_rate": 0.83,
+      "running": 0.83
+    },
+    {
+      "run": "2026-W49e",
+      "date": "2026-12-05",
+      "run_rate": 0.83,
+      "running": 0.83
+    },
+    {
+      "run": "2026-W49f",
+      "date": "2026-12-06",
+      "run_rate": null,
+      "running": 0.83
+    },
+    {
+      "run": "2026-W50",
+      "date": "2026-12-09",
+      "run_rate": 0.92,
+      "running": 0.86
+    },
+    {
+      "run": "2026-W50b",
+      "date": "2026-12-13",
+      "run_rate": 0.83,
+      "running": 0.85
+    },
+    {
+      "run": "2026-W51",
+      "date": "2026-12-20",
+      "run_rate": 1.0,
+      "running": 0.87
+    }
+  ],
+  "scout_within1": 0.87,
+  "scout_within1_n": 54,
+  "latest_run": {
+    "run": "2026-W51",
+    "date": "2026-12-20",
+    "ideas_sent": 6,
+    "ratings_recorded": 6,
+    "avg_overall": 59,
+    "domain": "youth sports league administration",
+    "skills": [
+      {
+        "name": "friction-inbox",
+        "signals": 1,
+        "searches": 1,
+        "fetches": 2,
+        "budget": {
+          "searches": 3,
+          "fetches": 3
+        },
+        "problems_noted": false
+      },
+      {
+        "name": "domain-jump",
+        "signals": 5,
+        "searches": 5,
+        "fetches": 6,
+        "budget": {
+          "searches": 6,
+          "fetches": 6
+        },
+        "problems_noted": true
+      },
+      {
+        "name": "research-to-tool",
+        "signals": 5,
+        "searches": 5,
+        "fetches": 5,
+        "budget": {
+          "searches": 5,
+          "fetches": 5
+        },
+        "problems_noted": true
+      }
+    ]
+  },
+  "health": {
+    "status": "warning",
+    "summary": "1 warning",
+    "warnings": [
+      "revisit-rejected has not run in 10 runs."
+    ]
+  },
+  "review": {
+    "reviews": 6,
+    "ideas_reviewed": 36,
+    "owner_within1": 0.89,
+    "owner_within1_n": 18,
+    "plan_requests": 0
+  },
+  "lessons": {
+    "accepted": 5,
+    "proposed": 2,
+    "rejected": 0,
+    "retired": 0
+  },
+  "plans": [
+    {
+      "name": "Half-Fix Guard",
+      "pitch": "GitHub Action and CLI that flags PRs where AI removed a vulnerable auth/crypto pattern without adding the required defense.",
+      "planned": "2026-11-30",
+      "revisions": 2,
+      "recommendation": "experiment",
+      "open_questions": 3
+    },
+    {
+      "name": "Tell Meter",
+      "pitch": "Live NFL companion showing how predictable each offense is right now, plus a post-game tells report.",
+      "planned": "2026-11-30",
+      "revisions": 0,
+      "recommendation": null,
+      "open_questions": null
+    },
+    {
+      "name": "Scope Pack",
+      "pitch": "Developers who reuse agent rules across repos copy CLAUDE.md and safety guards by hand and never test whether the agent obeys them.",
+      "planned": "2026-12-01",
+      "revisions": 0,
+      "recommendation": null,
+      "open_questions": null
+    },
+    {
+      "name": "Bid Brief",
+      "pitch": "Small contractors (paving, HVAC, janitorial, IT services) that bid on city, county and school-district work see new solicitations every week but can only afford to read a few.",
+      "planned": "2026-12-05",
+      "revisions": 0,
+      "recommendation": null,
+      "open_questions": null
+    },
+    {
+      "name": "Funder Fit",
+      "pitch": "Small nonprofits (budgets under about $2M) pay grant consultants $50–$125+ an hour to find foundations that fund work like theirs, and most of that time goes to reading foundations' IRS 990-PF filings to see whom they…",
+      "planned": "2026-12-05",
+      "revisions": 0,
+      "recommendation": null,
+      "open_questions": null
+    },
+    {
+      "name": "Claim Check",
+      "pitch": "Scheduled agents report what they did (\"labeled the note used\", \"pushed to main\", \"opened plan issue #n\"), and the person reading the summary takes it on trust.",
+      "planned": "2026-12-09",
+      "revisions": 0,
+      "recommendation": null,
+      "open_questions": null
+    },
+    {
+      "name": "Books Drift",
+      "pitch": "Small trades shops (plumbing, HVAC, cleaning, 2–20 people) run jobs in Jobber or Housecall Pro and keep books in QuickBooks Online, through a sync the vendor itself documents as \"typically one-way\": invoices edited…",
+      "planned": "2026-12-13",
+      "revisions": 0,
+      "recommendation": null,
+      "open_questions": null
+    },
+    {
+      "name": "Career Ledger",
+      "pitch": "People building a career outside their day job (keeping a profile current, staying in touch with key contacts, a posting plan, learning goals) find that most of the work happens offline and nobody prompts it, so it…",
+      "planned": "2026-12-13",
+      "revisions": 2,
+      "recommendation": "experiment",
+      "open_questions": 4
+    }
+  ],
+  "experiments": [
+    {
+      "id": "001",
+      "title": "Independent Agent Assurance",
+      "status": "completed",
+      "date": "2026-12-14",
+      "conclusion": "Yes, finished executions can be judged without rerunning them."
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-20",
+      "kind": "lesson",
+      "text": "Lesson L5 (preference, evaluator) accepted."
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "lesson",
+      "text": "Lesson L6 (preference, evaluator) accepted."
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "lesson",
+      "text": "Lesson L7 (preference, evaluator) accepted."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "plan",
+      "text": "Plan written: Books Drift."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "plan",
+      "text": "Plan written: Career Ledger."
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "plan",
+      "text": "Plan written: Claim Check."
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "lesson",
+      "text": "Lesson L2 (preference, evaluator) accepted."
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "lesson",
+      "text": "Lesson L4 (principle, generator) accepted."
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "plan",
+      "text": "Plan written: Bid Brief."
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "plan",
+      "text": "Plan written: Funder Fit."
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "weights",
+      "text": "Rubric weights: New to me 15 → 12; Usefulness 18 → 21."
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "plan",
+      "text": "Plan written: Scope Pack."
+    }
+  ]
+}

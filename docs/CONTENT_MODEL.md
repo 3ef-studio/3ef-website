@@ -81,3 +81,15 @@ project work
 ```
 
 No internal report is ever published as-is, and no mission or session is expected to produce public content by default. This document does not specify implementation details for that workflow (drafting tools, triggers, storage) beyond this conceptual shape — those are decisions for whenever Build Log or a similar mechanism is actually implemented.
+
+### Exception: Idea Forge (approved 2026-12-21; page built, automated publishing not yet implemented)
+
+The planned Idea Forge page (`/portfolio/idea-forge`, design in `docs/IDEA_FORGE_DESIGN.md`) is the one named exception to the rule above. It is an **operational status page** for the Idea Scout agents, not Writing, not Build Log and not a Projects entry, and it is updated automatically by an agent after each weekly run.
+
+Human review applies to the **extractor**, not to each update:
+
+- The page renders only a snapshot file (`data/idea-forge/snapshot.json`) produced by a deterministic script in the Idea Scout repository, which copies an explicit allowlist of fields. No LLM writes the page's public text; prose on the page is hand-written in the page itself.
+- Changes to the allowlist, the snapshot schema or the page go through a pull request the owner reviews. Snapshot updates within that reviewed shape publish without per-update review.
+- Disclosure is limited to aggregates, the agent roster, and the names and one-line pitches of planned ideas. Owner comments, inbox notes, budget figures, source links and unplanned ideas are never published.
+
+This exception does not extend to any other automated surface. Build Log, Writing and Projects entries remain human-reviewed extractions as described above.
