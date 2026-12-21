@@ -77,7 +77,7 @@ experiments/*      ─┘                                 │
 - `data/idea-forge/snapshot.json`: a hand-made seed first, then agent-owned. Treated like `data/dde/`: read-only pipeline output.
 - `lib/ideaForge.ts`: zod schema and loader. An invalid snapshot throws at build, so Vercel keeps the last good deployment.
 - `app/portfolio/idea-forge/page.tsx`: static server component. Static prose (intro, how the loop works) lives in the page; everything numeric or per-run comes from the snapshot.
-- `lib/portfolio.ts`: an Idea Scout entry with a link to the page. The schema has no link field other than `liveUrl`; either reuse it or add an optional `detailUrl` (a small schema change, so it needs its own approval).
+- `lib/portfolio.ts`: an optional `detailUrl` field (approved 2026-12-21) and an Idea Scout entry with `detailUrl: "/portfolio/idea-forge"`. `PortfolioClient.tsx` renders it as a same-tab link.
 - Docs: `CONTENT_MODEL.md` amendment, `PROJECT_STATE.md` and `INTEGRATIONS.md` (new "Idea Scout snapshot" row), `CLAUDE.md` (agent-owned path; don't hand-edit).
 
 ## Page design
@@ -182,6 +182,6 @@ No Vercel, env var, database or Resend changes. Each publish triggers one produc
 1. ~~**Disclosure level.**~~ **Decided 2026-12-21: (b).** Aggregates and agent roster, plus names and one-line pitches of *planned* ideas. Ideas that were only sent or rated are counted, never named.
 2. ~~**CONTENT_MODEL.**~~ **Decided 2026-12-21: amend.** Idea Forge is an agent-updated operational page, a named exception to "no automatic pipeline"; the extractor is reviewed once by PR, and updates publish without per-update review. Option E is not used. Amendment added to `docs/CONTENT_MODEL.md` ("Exception: Idea Forge").
 3. ~~**Route.**~~ **Decided 2026-12-21: `/portfolio/idea-forge`**, the site's first per-project page.
-   **Link (open):** `liveUrl` renders as "Visit live site →" in a new tab, which is wrong for an internal page. Recommended: add an optional `detailUrl` to `PortfolioSection`, rendered as a same-tab "See the agents live →" link.
+   **Link: decided 2026-12-21: add an optional `detailUrl`** to `PortfolioSection`, rendered as a same-tab "See the agents live →" link (`liveUrl` stays for external sites). Existing entries are unaffected.
 4. **Cadence.** Weekly after the review only, or also after refinement passes (fired by hand)?
 5. **Project name.** "Idea Forge" for the public page while the repo stays "Idea Scout" — intended?
