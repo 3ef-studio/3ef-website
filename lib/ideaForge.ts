@@ -140,3 +140,48 @@ export function snapshotAgeDays(snapshot: IdeaForgeSnapshot, now: Date = new Dat
 }
 
 export const STALE_AFTER_DAYS = 10;
+
+/** "Dec 20" (or "Dec 20, 2026") from an ISO date or timestamp. */
+export function formatDay(iso: string, withYear = false): string {
+  return new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: withYear ? "numeric" : undefined,
+    timeZone: "UTC",
+  });
+}
+
+/**
+ * The agents write about "the owner"; the page speaks as "I".
+ * "ideas the owner rated" → "ideas I rated", "the owner's plans" → "my plans".
+ */
+export function inFirstPerson(text: string): string {
+  return text
+    .replace(/\b(?:the|this) owner's\b/g, "my")
+    .replace(/\bthe owner has\b/g, "I have")
+    .replace(/\bthe owner (approve|comment|rate|ask|accept|request)s\b/g, "I $1")
+    .replace(/\bthe owner (?=\w+ed\b)/g, "I ")
+    .replace(/\b(?:the|this) owner\b/g, "me");
+}
+
+export type ChangeDay = { date: string; items: { kind: "weights" | "lesson" | "plan"; text: string }[] };
+
+/** Groups the change list by day (order kept), merging same-day plans and lessons into one line each. */
+export function changesByDay(changes: IdeaForgeSnapshot["changes"]): ChangeDay[] {
+  return [...new Set(changes.map((c) => c.date))].map((date) => {
+    const items: ChangeDay["items"] = [];
+    const plans: string[] = [];
+    const lessons = new Map<string, string[]>();
+    for (const c of changes.filter((x) => x.date === date)) {
+      const plan = c.kind === "plan" && /^Plan written: (.+?)\.?$/.exec(c.text);
+      const lesson = c.kind === "lesson" && /^Lesson (\S+) \(.*\) (\w+)\.?$/.exec(c.text);
+      if (plan) plans.push(plan[1]);
+      else if (lesson) lessons.set(lesson[2], [...(lessons.get(lesson[2]) ?? []), lesson[1]]);
+      else items.push({ kind: c.kind, text: c.text.replace(/\.$/, "") });
+    }
+    for (const [status, ids] of lessons)
+      items.push({ kind: "lesson", text: `${ids.length === 1 ? "Lesson" : "Lessons"} ${status}: ${ids.join(", ")}` });
+    if (plans.length) items.push({ kind: "plan", text: `${plans.length === 1 ? "Plan" : "Plans"} written: ${plans.join(", ")}` });
+    return { date, items };
+  });
+}

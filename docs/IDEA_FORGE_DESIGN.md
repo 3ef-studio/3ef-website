@@ -82,6 +82,8 @@ experiments/*      ─┘                                 │
 
 ## Page design
 
+> **Redesigned 2026-12-27.** The layout below is the original. The page now runs: forge-photo hero; one dot per idea sent; planned ideas and experiments; the three agents (one logo eagle each); a ranked source table; agreement, budget and health; recent changes. The snapshot schema is unchanged. Layouts were checked against a simulated year of runs and a near-empty first week.
+
 Single column, `max-w-5xl`, same card, accordion and badge primitives and hero style as `/portfolio`.
 
 **Header**: "Idea Forge", a one-line description, a status pill (`Trial · week 4 of 8`), "Last updated <date> after run <id>". If `generated_at` is over 10 days old, an amber note says so: "The agents may be paused".
