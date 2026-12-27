@@ -21,9 +21,11 @@ import {
 
 type PortfolioClientProps = {
   sections: PortfolioSection[];
+  /** Server-rendered visuals by section id, for sections without images */
+  visuals?: Record<string, React.ReactNode>;
 };
 
-export default function PortfolioClient({ sections }: PortfolioClientProps) {
+export default function PortfolioClient({ sections, visuals }: PortfolioClientProps) {
   const [selectedImage, setSelectedImage] = React.useState<{
     src: string;
     alt: string;
@@ -311,6 +313,8 @@ export default function PortfolioClient({ sections }: PortfolioClientProps) {
                             )}
                           </div>
                         ))
+                      ) : visuals?.[section.id] ? (
+                        visuals[section.id]
                       ) : (
                         <div className="flex h-40 w-full items-center justify-center text-xs text-muted-foreground">
                           Visuals coming soon

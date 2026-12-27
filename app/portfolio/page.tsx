@@ -1,5 +1,7 @@
 // app/portfolio/page.tsx
 import { portfolioSections } from "@/lib/portfolio";
+import { getIdeaForgeSnapshot } from "@/lib/ideaForge";
+import { PortfolioVisual } from "@/components/idea-forge/PortfolioVisual";
 import PortfolioClient from "./PortfolioClient";
 
 export const metadata = {
@@ -10,5 +12,10 @@ export const metadata = {
 
 export default function PortfolioPage() {
   // Server component: no hooks here.
-  return <PortfolioClient sections={portfolioSections} />;
+  return (
+    <PortfolioClient
+      sections={portfolioSections}
+      visuals={{ "idea-forge": <PortfolioVisual snapshot={getIdeaForgeSnapshot()} /> }}
+    />
+  );
 }

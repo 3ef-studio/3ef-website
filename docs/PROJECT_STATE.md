@@ -54,6 +54,7 @@ Plausible Analytics was removed (deliberately, no replacement implemented) — s
 ## Idea Forge status: **WEBSITE SIDE BUILT, PUBLISHING NOT YET AUTOMATED**
 
 - `/portfolio/idea-forge` renders `data/idea-forge/snapshot.json` through `lib/ideaForge.ts` (zod schema; an invalid file fails the build so the last good deployment stays live). The page re-renders daily (`revalidate`) so its staleness note works between publishes.
+- Every number, name, dot, bar and chart on the page is computed from the snapshot, as is the visual on its `/portfolio` entry (`components/idea-forge/PortfolioVisual.tsx`). A weekly publish needs no code or image change. Hand-written prose must stay true for any snapshot. The three eagles (`Eagles.tsx`) are traced from the studio logo, one per agent.
 - `lib/portfolio.ts` gained an optional `detailUrl` / `detailLabel` (internal, same-tab link); the new "Idea Forge" entry uses it.
 - It is the one named exception to the "no automatic pipeline" rule in `docs/CONTENT_MODEL.md`.
 - The current snapshot is a **hand-generated seed** (2026-12-21). The Idea Scout side (`tools/publish.py`, `PUBLISH.md`, CLAUDE.md exception) and the weekly scheduled publish task are not implemented yet. Design and decisions: `docs/IDEA_FORGE_DESIGN.md`.
