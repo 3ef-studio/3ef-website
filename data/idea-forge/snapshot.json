@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T15:46:05Z",
-  "source_commit": "42a8854",
+  "generated_at": "2026-12-28T03:21:18Z",
+  "source_commit": "ade082e",
   "trial": {
     "label": "Trial",
-    "week": 3,
+    "week": 4,
     "of": 8
   },
   "passes": [
@@ -64,8 +64,8 @@
       "budget_note": null,
       "runs": 3,
       "last_run": "2026-W51",
-      "avg_rating": 2.17,
-      "rated": 6
+      "avg_rating": 2.14,
+      "rated": 7
     },
     {
       "name": "early-signals",
@@ -76,8 +76,8 @@
         "fetches": 6
       },
       "budget_note": null,
-      "runs": 3,
-      "last_run": "2026-W49f",
+      "runs": 4,
+      "last_run": "2026-W52",
       "avg_rating": 2.69,
       "rated": 13
     },
@@ -92,8 +92,8 @@
       "budget_note": null,
       "runs": 6,
       "last_run": "2026-W51",
-      "avg_rating": 3.75,
-      "rated": 8
+      "avg_rating": 3.5,
+      "rated": 10
     },
     {
       "name": "interest-deep-dive",
@@ -118,8 +118,8 @@
         "fetches": 6
       },
       "budget_note": null,
-      "runs": 3,
-      "last_run": "2026-W49f",
+      "runs": 4,
+      "last_run": "2026-W52",
       "avg_rating": 2.82,
       "rated": 11
     },
@@ -236,8 +236,8 @@
       "budget_note": null,
       "runs": 4,
       "last_run": "2026-W51",
-      "avg_rating": 3.25,
-      "rated": 8
+      "avg_rating": 3.08,
+      "rated": 12
     },
     {
       "name": "review-gaps",
@@ -301,16 +301,16 @@
         "fetches": 6
       },
       "budget_note": null,
-      "runs": 3,
-      "last_run": "2026-W50b",
+      "runs": 4,
+      "last_run": "2026-W52",
       "avg_rating": 3.25,
       "rated": 8
     }
   ],
   "totals": {
-    "runs": 10,
-    "ideas_sent": 60,
-    "rated": 54,
+    "runs": 11,
+    "ideas_sent": 66,
+    "rated": 60,
     "awaiting": 6,
     "plans": 8
   },
@@ -368,33 +368,28 @@
       "date": "2026-12-20",
       "run_rate": 1.0,
       "running": 0.87
+    },
+    {
+      "run": "2026-W52",
+      "date": "2026-12-27",
+      "run_rate": 1.0,
+      "running": 0.88
     }
   ],
-  "scout_within1": 0.87,
-  "scout_within1_n": 54,
+  "scout_within1": 0.88,
+  "scout_within1_n": 60,
   "latest_run": {
-    "run": "2026-W51",
-    "date": "2026-12-20",
+    "run": "2026-W52",
+    "date": "2026-12-27",
     "ideas_sent": 6,
     "ratings_recorded": 6,
-    "avg_overall": 59,
-    "domain": "youth sports league administration",
+    "avg_overall": 58,
+    "domain": null,
     "skills": [
       {
-        "name": "friction-inbox",
-        "signals": 1,
-        "searches": 1,
-        "fetches": 2,
-        "budget": {
-          "searches": 3,
-          "fetches": 3
-        },
-        "problems_noted": false
-      },
-      {
-        "name": "domain-jump",
-        "signals": 5,
-        "searches": 5,
+        "name": "new-capabilities",
+        "signals": 3,
+        "searches": 6,
         "fetches": 6,
         "budget": {
           "searches": 6,
@@ -403,13 +398,24 @@
         "problems_noted": true
       },
       {
-        "name": "research-to-tool",
-        "signals": 5,
+        "name": "early-signals",
+        "signals": 4,
         "searches": 5,
-        "fetches": 5,
+        "fetches": 6,
         "budget": {
           "searches": 5,
-          "fetches": 5
+          "fetches": 6
+        },
+        "problems_noted": true
+      },
+      {
+        "name": "unmet-needs",
+        "signals": 3,
+        "searches": 5,
+        "fetches": 6,
+        "budget": {
+          "searches": 6,
+          "fetches": 6
         },
         "problems_noted": true
       }
@@ -417,21 +423,22 @@
   },
   "health": {
     "status": "warning",
-    "summary": "1 warning",
+    "summary": "2 warnings",
     "warnings": [
-      "revisit-rejected has not run in 10 runs."
+      "revisit-rejected has not run in 11 runs.",
+      "A review of the learning loop is due (4 runs with lessons since the last one)."
     ]
   },
   "review": {
-    "reviews": 7,
-    "ideas_reviewed": 42,
+    "reviews": 8,
+    "ideas_reviewed": 48,
     "owner_within1": 0.89,
     "owner_within1_n": 18,
     "plan_requests": 0
   },
   "lessons": {
-    "accepted": 5,
-    "proposed": 2,
+    "accepted": 7,
+    "proposed": 0,
     "rejected": 0,
     "retired": 0
   },
@@ -456,9 +463,9 @@
       "name": "Scope Pack",
       "pitch": "Developers who reuse agent rules across repos copy CLAUDE.md and safety guards by hand and never test whether the agent obeys them.",
       "planned": "2026-12-01",
-      "revisions": 0,
-      "recommendation": null,
-      "open_questions": null
+      "revisions": 1,
+      "recommendation": "experiment",
+      "open_questions": 4
     },
     {
       "name": "Bid Brief",
@@ -512,6 +519,16 @@
   ],
   "changes": [
     {
+      "date": "2026-12-27",
+      "kind": "lesson",
+      "text": "Lesson L1 (preference, evaluator) accepted."
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "lesson",
+      "text": "Lesson L3 (preference, reviewer) accepted."
+    },
+    {
       "date": "2026-12-20",
       "kind": "lesson",
       "text": "Lesson L5 (preference, evaluator) accepted."
@@ -560,16 +577,6 @@
       "date": "2026-12-05",
       "kind": "plan",
       "text": "Plan written: Funder Fit."
-    },
-    {
-      "date": "2026-12-01",
-      "kind": "weights",
-      "text": "Rubric weights: New to me 15 → 12; Usefulness 18 → 21."
-    },
-    {
-      "date": "2026-12-01",
-      "kind": "plan",
-      "text": "Plan written: Scope Pack."
     }
   ]
 }
