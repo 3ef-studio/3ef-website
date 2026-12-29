@@ -51,13 +51,13 @@ DDE was the most actively developed feature in this repo's recent history (weekl
 
 Plausible Analytics was removed (deliberately, no replacement implemented) — see `docs/INTEGRATIONS.md`'s Removed section. The site currently has no analytics/tracking of any kind.
 
-## Idea Forge status: **WEBSITE SIDE BUILT, PUBLISHING NOT YET AUTOMATED**
+## Idea Forge status: **LIVE, PUBLISHED WEEKLY**
 
 - `/portfolio/idea-forge` renders `data/idea-forge/snapshot.json` through `lib/ideaForge.ts` (zod schema; an invalid file fails the build so the last good deployment stays live). The page re-renders daily (`revalidate`) so its staleness note works between publishes.
 - Every number, name, dot, bar and chart on the page is computed from the snapshot, as is the visual on its `/portfolio` entry (`components/idea-forge/PortfolioVisual.tsx`). A weekly publish needs no code or image change. Hand-written prose must stay true for any snapshot. The three eagles (`Eagles.tsx`) are traced from the studio logo, one per agent.
 - `lib/portfolio.ts` gained an optional `detailUrl` / `detailLabel` (internal, same-tab link); the new "Idea Forge" entry uses it.
 - It is the one named exception to the "no automatic pipeline" rule in `docs/CONTENT_MODEL.md`.
-- The current snapshot is a **hand-generated seed** (2026-12-21). The Idea Scout side (`tools/publish.py`, `PUBLISH.md`, CLAUDE.md exception) and the weekly scheduled publish task are not implemented yet. Design and decisions: `docs/IDEA_FORGE_DESIGN.md`.
+- A weekly scheduled publish updates the snapshot. The file is live, agent-owned data: don't hand-edit it or replace it with a seed. Design and decisions: `docs/IDEA_FORGE_DESIGN.md`.
 - The page is not in `app/sitemap.xml` (nor is `/portfolio`); left as is.
 
 ## Known parked / historical functionality
