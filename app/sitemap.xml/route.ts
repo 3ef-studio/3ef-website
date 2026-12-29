@@ -14,6 +14,8 @@ export async function GET() {
   const urls: UrlItem[] = [
   { loc: SITE.url, changefreq: "weekly", priority: "1.0" },
   { loc: `${SITE.url}/blog`, changefreq: "weekly", priority: "0.8" },
+  { loc: `${SITE.url}/portfolio`, changefreq: "monthly", priority: "0.8" },
+  { loc: `${SITE.url}/portfolio/idea-forge`, changefreq: "weekly", priority: "0.7" },
   { loc: `${SITE.url}/about`, changefreq: "yearly", priority: "0.5" },
   ...posts.map((p) => ({
     loc: `${SITE.url}/blog/${p.slug}`,
