@@ -2,7 +2,7 @@
 
 A living record of known dependency/framework advisories against this repo, whether each one actually applies to how the site is built and deployed, and what was done about it. Re-run `pnpm audit` and update this file when dependencies change.
 
-**Last reviewed:** 2026-12-04 (`pnpm audit` against the GitHub Advisory Database).
+**Last reviewed:** 2026-12-29 (`pnpm audit`, plus the Next.js 16.5.2 release notes).
 
 ## Deployment facts the assessment relies on
 
@@ -40,18 +40,44 @@ Audit went from 88 findings (2 critical / 48 high) to 39, all of which are liste
 
 Audit went from 61 findings (5 critical / 22 high) on the actually-installed tree to 5 moderate. (The local `node_modules` was found to be stale at `next` 16.0.7 before this upgrade, which is why it differs from the 39 recorded below for the lockfile.)
 
+## Remediated (2026-12-29)
+
+| Change | Advisories closed |
+|---|---|
+| `next` and `eslint-config-next` 16.4.6 → **16.5.3** (minor framework upgrade, explicitly approved) | The eight advisories listed in the 16.5.2 security release, below. 16.5.3 adds bug fixes only |
+
+| Advisory | Severity | Relevance to this site before the upgrade |
+|---|---|---|
+| GHSA-4f2j-f7g9-g3gf — platform credential disclosure via Server Action redirects | high | Not applicable: no Server Actions |
+| GHSA-rq6j-fh97-5944 — unsafe `distDir` exposes build artifacts | high | Not applicable: `distDir` is not set |
+| GHSA-88fg-wmqf-r2vf — DoS in automatic HEAD handling of streaming Route Handlers | high | Not applicable: no streaming Route Handlers |
+| GHSA-8887-pcm3-cj28 — image optimization DoS via TIFF | high | Unlikely: no TIFF files in `public/` and no remote images |
+| GHSA-7v27-pfr2-q832 — image optimization DoS, self-hosted | high | Not applicable: hosted on Vercel |
+| GHSA-v7pf-f7p7-pj9g — XSS via cross-origin link prefetch | moderate | Unlikely: links come from repo content, not user input |
+| GHSA-v3w4-h9c5-whmh — middleware authorization bypass | moderate | Not applicable: no `middleware.ts` / `proxy.ts` |
+| GHSA-ccxq-p9j9-rxm5 — Turbopack font fetching trusts compromised CAs | moderate | Feature in use at build time (`next/font/google` in `app/layout.tsx`); needs a compromised certificate authority |
+
+Only GHSA-4f2j-f7g9-g3gf was read in full. The other seven were assessed from their titles in the release notes.
+
+`pnpm audit` did not report any of these eight against 16.4.6 on 2026-12-29, so a clean audit is not proof that `next` is current. Check the Next.js release notes too.
+
+Validation: `pnpm build` (TypeScript included) and `pnpm lint` clean, using placeholder database and email settings; `pnpm start` smoke check returned 200 for the static, blog, DDE archive, feed, sitemap, `/api/forge` and `/_next/image` routes and 404 for an unknown path; the main pages loaded in Chromium with no console errors. The subscribe/confirm/send flows (live Postgres + Resend) were not exercised.
+
+Audit reports 7 moderate findings, the same before and after this upgrade. Two are new since 2026-12-04 and are included below.
+
 ## Remaining findings (all moderate, none applicable)
 
 | Package | Via | Advisories | Assessment |
 |---|---|---|---|
 | `uuid` 10.0.0 | `resend` 6.4.2 → `svix` | GHSA-w5hq-g745-h8pq | Only `v3`/`v5`/`v6` with caller-supplied buffers are affected; the app doesn't call uuid and doesn't use svix webhooks. Not applicable. **Fixable** by upgrading `resend` within range (6.41.x drops `svix` entirely), but that changes the live email-sending SDK and can't be verified without sending real mail — left for a separate approved task. |
-| `postcss-selector-parser` 6.0.10 | exact pin inside `@tailwindcss/typography` 0.5.19 (latest) | GHSA-rj75-hqrm-r3gf | Build-time parsing of the site's own CSS. Not applicable. Would need a `pnpm.overrides` entry or an upstream release. |
+| `postcss-selector-parser` 6.0.10 | exact pin inside `@tailwindcss/typography` 0.5.19 (latest) | GHSA-rj75-hqrm-r3gf, GHSA-67xj-gfww-g738 | Build-time parsing of the site's own CSS. Not applicable. Would need a `pnpm.overrides` entry or an upstream release. |
 | `glob` 10.5.0, `minimatch` 9.0.9 | `tailwindcss` 3 → `sucrase` | GHSA-3g3m-2fjr-6pw4, GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 | Build-time file globbing over repo-controlled patterns. Not applicable. Fixes require major versions (glob 13, minimatch 11) that sucrase doesn't accept; resolves with a Tailwind 4 migration or upstream sucrase update. |
+| `semver` 6.3.1 | `next` → `styled-jsx` → `@babel/core` | GHSA-rfgr-cjwv-66j6 | ReDoS when parsing untrusted version ranges. Build tooling only; the app doesn't call semver. Not applicable. Fixed in 6.3.2; clear it with a lockfile refresh. |
 
 ## Recommended follow-up
 
 1. Optional: `resend` 6.4 → 6.41 (closes the `uuid` finding). Treat as HIGH risk (live email path); verify with a test send.
-2. `next` 16.5.x once it has had time to settle; same validation as above.
+2. Optional: refresh the lockfile to pick up `semver` 6.3.2 (build tooling only).
 
 ---
 
