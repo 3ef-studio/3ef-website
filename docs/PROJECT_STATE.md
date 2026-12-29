@@ -58,7 +58,7 @@ Plausible Analytics was removed (deliberately, no replacement implemented) — s
 - `lib/portfolio.ts` gained an optional `detailUrl` / `detailLabel` (internal, same-tab link); the new "Idea Forge" entry uses it.
 - It is the one named exception to the "no automatic pipeline" rule in `docs/CONTENT_MODEL.md`.
 - A weekly scheduled publish updates the snapshot. The file is live, agent-owned data: don't hand-edit it or replace it with a seed. Design and decisions: `docs/IDEA_FORGE_DESIGN.md`.
-- The page is not in `app/sitemap.xml` (nor is `/portfolio`); left as is.
+- The page and `/portfolio` are both listed in `app/sitemap.xml`.
 
 ## Known parked / historical functionality
 
