@@ -61,7 +61,7 @@
         {
           "project": "idea-forge",
           "title": "I audited my own agents",
-          "text": "A checker compared what the agents claimed with what they did. It caught all 25 mistakes I planted, plus real ones nobody had noticed.",
+          "text": "A checker compared what the agents claimed with what they did. It caught all 25 mistakes planted to test it, plus real ones nobody had noticed.",
           "learned": "\"Done\" has to mean delivered where the instructions say.",
           "ref": "Pull request 49"
         },

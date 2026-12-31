@@ -280,15 +280,15 @@ export const portfolioSections: PortfolioSection[] = [
     decisions: [
       {
         choice: "One SQL file instead of Prisma.",
-        why: "Its engine couldn’t be downloaded in the cloud workspace, and the site only reads.",
+        why: "Claude’s call. Its engine couldn’t be downloaded in the cloud workspace, and the site only reads.",
       },
       {
         choice: "Tells ranked by evidence.",
-        why: "The plan ranked them by how one-sided they looked, which rewarded luck.",
+        why: "Claude’s call. The plan ranked them by how one-sided they looked, which rewarded luck.",
       },
       {
         choice: "A calculator instead of a live feed.",
-        why: "The only free feed is unofficial. The calculator costs nothing to run.",
+        why: "My call. The only free feed is unofficial. The calculator costs nothing to run.",
       },
     ],
     lessons:
@@ -300,6 +300,7 @@ export const portfolioSections: PortfolioSection[] = [
     ],
     credit: "Play-by-play data from nflverse, CC BY 4.0. Not affiliated with the NFL.",
     liveUrl: "https://web-kappa-sand-64.vercel.app",
+    codeUrl: "https://github.com/3ef-studio/tell-meter",
   },
   {
     id: "home-advisor",
