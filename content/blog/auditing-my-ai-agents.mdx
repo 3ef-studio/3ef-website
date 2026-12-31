@@ -1,63 +1,71 @@
 ---
-title: "I audited my own AI agents. They were wrong in ways nobody noticed."
+title: "I had my AI agents audited. Then the audit needed correcting."
 date: "2026-12-31"
-summary: "My scheduled agents reported success every week. I checked their claims against the evidence, and found work saved where nobody would look, a rule broken every time, and a price that had turned into a file path."
+summary: "I've become very trusting of AI. One audit of my own agents showed me what that costs: work saved in the wrong place, a price turned into a file path, and a source that didn't say what the agent claimed."
 tags: ["agents", "AI", "build-in-public", "idea-forge"]
 status: published
 ---
 
-I run three AI agents on a schedule. Together they're called [Idea Forge](/portfolio/idea-forge). Every week they look for project ideas, argue about them, and write plans for the ones I pick.
+I've become very trusting of AI. I use it for most of what I build. So this post is partly a note to myself.
 
-Every run ended with a tidy summary: what it searched, what it wrote, what it finished. The summaries looked right, so I trusted them.
+I run a set of agents called [Idea Forge](/portfolio/idea-forge). They look for project ideas, argue about them, and write plans for the ones I pick. In December, several of their ideas kept circling the same theme: checking whether an agent really did what it said. I asked what those ideas had in common and whether something bigger was worth building.
 
-In December I decided to check.
+That turned into an experiment, with my own agents as the test subject. I wanted to learn more about how agents work and how to design them, and this was a good way in.
 
-## The question
+Claude ran the audit. It read eight weekly runs, two plan revisions and a review, and reran none of them. An agent's own summary counted as a claim to check, never as evidence.
 
-Can you tell whether an agent did its job without running the job again?
+## What it found
 
-Rerunning proves little. You get a second answer, not the truth about the first one. So the rules of the audit were simple:
+**A finished job that wasn't delivered.** An agent revised a plan and posted a comment linking to it. The comment was there and the link worked. But the change was on a side branch, and the real plan stayed the same for two days, until the next revision happened to notice.
 
-- An agent's own report is a claim. It never counts as evidence.
-- Evidence is what the agent can't quietly rewrite: the commits, the issues it posted, and the recorded list of every tool it used.
-- Each run is judged by the instructions that existed on the day it ran.
+**A price that became a file path.** A file of "verified" evidence said a service cost about `/bin/bash.95` per vendor each month. The real price was $0.95. You can reproduce it in any terminal:
 
-## What turned up
+```bash
+/bin/bash -c "cat <<EOF
+about \$0.95 per vendor
+EOF"
+# about /bin/bash.95 per vendor
+```
 
-**Work delivered to the wrong place.** One agent revised a plan, said it was finished, and linked to it. But the commit sat on a side branch that never got merged. The official copy of the plan was still the old one.
+The shell reads `$0` as its own name and fills it in. The bad price sat in that file for six days.
 
-**A rule broken every time.** Revised plans were supposed to stay about the same length or get shorter. Both revisions I checked got longer. The plan grew 46% in two rounds, and nothing flagged it.
+**A source that didn't say it.** One plan credited a price of "$300+/month" to a company. The number was real, but it came from a page about a different company.
 
-**Budgets and counts that were off.** One run went over its limit on page fetches. Some of the totals in the summaries didn't match what the agent had actually done.
+**Counts that were off.** One agent reported 12 searches and had made 11. Another fetched seven pages with a limit of six.
 
-**A price that became a file path.** My favorite. A note in the "verified evidence" file said a service cost about `/bin/bash.95` per vendor each month. The real price was `$0.95`. A shell command had read `$0` as "the name of this program" and swapped it in. The file was labeled verified, and it stayed that way for days.
+I think this is what people miss about trusting agents: little details and missing sources. AI answers come with confidence, and they can't always back it up.
 
-None of this was dramatic. The agents weren't making up results. They were making the small mistakes a rushed person makes, then writing a confident summary on top.
+## Then the audit was wrong too
 
-## Checking the checker
+One of the audit's own findings was false. It said an agent had posted comments without a required label and then gone back to add it.
 
-A checker that finds nothing might be broken, so I had 25 mistakes planted on purpose. It caught all 25.
+A second agent got the disputed findings and the raw evidence, without the first one's verdicts. It showed the label had been there from the start. The first agent had looked at the commands that were sent, not at what ended up on the page.
 
-It also raised three false alarms on real runs. All three came from one rule I had written badly. That was useful too: if a script can't tell what a rule means, an agent probably can't either.
+The two agreed on the facts in seven of eight disputed items. The eighth was the mistake. So the checker needed a checker.
 
-The best surprise was how little of this needed AI. A plain script could check about 79% of the claims. Only the research facts, the other 21%, needed judgment.
+## Most checks don't need AI
 
-## What I changed
+Every requirement the audit could settle in the weekly runs was settled by plain code or by comparing records. This is the check that now stops an agent from claiming work it hasn't delivered:
 
-- **Done means delivered.** Work counts as finished only when it's where the instructions say it goes, and the agent has to look before saying so.
-- **Scripts check what scripts can check.** Budgets, counts, links and corrupted text all get checked by code now.
-- **I'm careful with the word "enforced".** If a script refuses to allow something, it's enforced. If I only told the agent, it's an instruction, and instructions get missed.
+```bash
+git fetch origin main
+git merge-base --is-ancestor HEAD origin/main
+```
 
-## What this doesn't prove
+If the second command fails, the work isn't on the main branch, and the agent has to report "not delivered". The agent is told to run it, so it's still an instruction. A script now looks for the damaged prices too.
 
-It was one audit, of my own small system, on one day. The audit was also run by an AI agent, which is why the evidence had to come from records it couldn't edit. And with only the commits and issues to go on, about 18% of the requirements couldn't be judged at all. On the one run where I still had the recorded tool calls, that gap closed.
+To test the audit's own code, Claude planted 25 mistakes, and it caught all 25. The same agent wrote the mistakes and the checker, so treat that as a best case.
 
-## If you run agents
+## Where I landed
 
-Pick one finished run and check three things by hand:
+There's no single step I now take every time an agent says it's done. What changed is the habit: stay skeptical, and ask for more verification before accepting an answer.
 
-1. Is the output where it's supposed to be?
-2. Do the numbers in the summary match what happened?
-3. Is there a rule you've never once seen it report breaking?
+- **Keep some doubt.** Confirm before you accept, most of all when the answer sounds sure.
+- **Some agents are fine to run on their own.** Mine still do, every week.
+- **Guardrails are essential,** and so is a person in the loop. My agents can suggest and plan. I decide what gets built.
 
-The third one is where I'd look first.
+This was one small system and one audit. It doesn't tell you how often your agents get things wrong. It did convince me that checking is worth the time, even with tools I trust.
+
+---
+
+*How this was written: the opinions are mine, from my answers to a set of questions. Claude ran the audit, and drafted this post from those answers and the audit's records.*

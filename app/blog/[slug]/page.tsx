@@ -73,7 +73,7 @@ export default async function PostPage({
         </div>
       </header>
 
-      <div className={`wrap section-y grid items-start gap-10 ${image ? "md:grid-cols-[minmax(0,1fr)_minmax(240px,340px)]" : ""}`}>
+      <div className={`wrap section-y grid grid-cols-[minmax(0,1fr)] items-start gap-10 ${image ? "md:grid-cols-[minmax(0,1fr)_minmax(240px,340px)]" : ""}`}>
         <div className="prose prose-lg max-w-[42rem]" dangerouslySetInnerHTML={{ __html: html }} />
         {image && (
           <aside className="overflow-hidden rounded-lg md:sticky md:top-8">

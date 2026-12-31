@@ -83,6 +83,8 @@
   .prose :is(h1, h2, h3, h4) a { color: inherit; font-weight: inherit; text-decoration: none; }
   .prose :is(h1, h2, h3, h4) { font-weight: 700; }
   .prose :not(pre) > code { @apply rounded bg-muted px-1.5 py-0.5 font-semibold; }
+  .prose pre { @apply bg-navy text-cream; font-size: 15px; }
+  .prose pre code { color: inherit; }
   .prose :not(pre) > code::before, .prose :not(pre) > code::after { content: none; }
 
   /* Page width and side padding for the paper pages */
