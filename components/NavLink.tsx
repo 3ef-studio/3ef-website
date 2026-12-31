@@ -3,43 +3,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import clsx from "clsx";
 import type { ReactNode } from "react";
 
-type NavLinkProps = {
-  href: string;
-  children: ReactNode;
-  className?: string;
-  variant?: "default" | "primary";
-};
-
-export default function NavLink({
-  href,
-  children,
-  className,
-  variant = "default",
-}: NavLinkProps) {
+export default function NavLink({ href, children }: { href: string; children: ReactNode }) {
   const pathname = usePathname();
-  const isActive = pathname === href;
+  const isActive = pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <Link
       href={href}
-      aria-current={isActive ? "page" : undefined}
-      className={clsx(
-        "px-3 py-2 rounded-xl transition-colors",
-        // Active state (unchanged)
-        isActive
-          ? "bg-card text-white"
-          : "text-muted-foreground hover:text-white hover:bg-card/60",
-
-        // Primary nav emphasis (outline, not fill)
-        variant === "primary" &&
-          !isActive &&
-          "border border-accent/40 text-foreground hover:border-accent hover:bg-card/40",
-
-        className
-      )}
+      aria-current={pathname === href ? "page" : isActive ? "true" : undefined}
+      className={`border-b-[3px] pb-[7px] pt-2.5 transition-colors hover:border-flame ${isActive ? "border-flame text-white" : "border-transparent"}`}
     >
       {children}
     </Link>

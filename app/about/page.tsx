@@ -1,134 +1,64 @@
+// app/about/page.tsx
 import type { Metadata } from "next";
 import Image from "next/image";
-import ForgeActivity from "@/components/ForgeActivity";
+import Link from "next/link";
+import { Band, PageTop } from "@/components/ui-blocks";
 
 export const metadata: Metadata = {
-  title: "About | Three Eagles Forge",
-  description:
-    "Three Eagles Forge is a personal project lab focused on software experiments, applied AI, and practical digital ideas explored through building.",
+  title: "About",
+  description: "Three Eagles Forge is a personal project lab for software experiments and applied AI, explored by building.",
   alternates: { canonical: "/about" },
 };
 
+const PRINCIPLES = [
+  ["Explore by building.", "A working version answers more than a plan does."],
+  ["Start with a question.", "Each project needs a real problem and something I don’t know yet."],
+  ["Keep steps small and reversible.", "It should always be cheap to stop."],
+  ["Parking a project is normal.", "It means the question got answered, or stopped mattering."],
+  ["Write down what happened.", "Decisions, trade-offs and mistakes are part of the work."],
+];
+
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl space-y-16 px-4 py-16">
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-12 text-center sm:px-10">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
-          <div className="absolute -bottom-24 left-8 h-72 w-72 rounded-full bg-sky-500/10 blur-3xl" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/0 via-background/30 to-background/70" />
-        </div>
-
-        <div className="relative space-y-5">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            A Personal Project Lab for Practical Software, AI, and Digital Experiments
-          </h1>
-
-          <p className="mx-auto max-w-2xl text-muted-foreground">
-            Three Eagles Forge (3EF) is a personal lab for exploring software ideas,
-            AI-assisted workflows, lightweight tools, and digital experiments. It is a
-            place to build, test, document, and refine practical ideas through hands-on
-            iteration.
-          </p>
-
-          <p className="text-xs text-muted-foreground">
-            Chicago / Remote · Personal projects · Built through curiosity, iteration, and
-            experimentation
-          </p>
-        </div>
-      </section>
-
-      {/* What This Site Covers */}
-      <section className="space-y-6">
-        <h2 className="text-xl font-semibold">What 3EF Focuses On</h2>
-
-        <p className="text-sm text-muted-foreground">
-          3EF is centered on experimentation. Some projects explore website quality,
-          usability, and workflow friction. Others focus on internal tools, product
-          concepts, AI-assisted systems, and small software builds designed to test an
-          idea quickly and learn from the results.
-        </p>
-
-        <ul className="grid gap-6 md:grid-cols-2">
-          <li className="rounded-2xl bg-card p-6 shadow-soft">
-            <h3 className="text-base font-semibold">Software Experiments</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Small builds and prototypes used to explore ideas, validate concepts, and
-              understand what is worth developing further.
-            </p>
-          </li>
-
-          <li className="rounded-2xl bg-card p-6 shadow-soft">
-            <h3 className="text-base font-semibold">Applied AI Exploration</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Practical experiments with AI tools, workflows, and agent-like systems aimed
-              at improving analysis, productivity, and decision support.
-            </p>
-          </li>
-
-          <li className="rounded-2xl bg-card p-6 shadow-soft">
-            <h3 className="text-base font-semibold">Website and UX Analysis</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Ongoing exploration of how websites perform in real use, where friction
-              appears, and what kinds of changes create meaningful improvement.
-            </p>
-          </li>
-
-          <li className="rounded-2xl bg-card p-6 shadow-soft">
-            <h3 className="text-base font-semibold">Notes From Building</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Reflections, patterns, and lessons pulled from experiments, prototypes, and
-              iterative project work.
-            </p>
-          </li>
+    <>
+      <PageTop
+        title="About the lab"
+        intro="Three Eagles Forge (3EF) is my personal lab for software ideas, applied AI and small tools. I build things, test them, and write down what I learn."
+      />
+      <Band id="how" title="How it works">
+        <ul>
+          {PRINCIPLES.map(([rule, why]) => (
+            <li key={rule} className="border-t py-3.5"><strong>{rule}</strong> {why}</li>
+          ))}
         </ul>
-      </section>
-
-      {/* How It Operates */}
-      <section className="space-y-4">
-        <h2 className="text-xl font-semibold">How the Lab Operates</h2>
-
-        <p className="text-sm text-muted-foreground">
-          3EF is built around the same working principles that make technical exploration
-          useful: start small, test quickly, learn from real output, and refine based on
-          evidence instead of assumptions.
-        </p>
-
-        <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-          <li>Explore ideas through building, not just planning</li>
-          <li>Prefer practical experiments over abstract theory</li>
-          <li>Iterate in small, reversible steps</li>
-          <li>Document tradeoffs, observations, and lessons learned</li>
-        </ul>
-      </section>
-
-      {/* Logo + Identity */}
-      <section className="grid gap-8 items-center md:grid-cols-[1fr_240px]">
-        <div className="space-y-3">
-          <h2 className="text-xl font-semibold">About the Name</h2>
-          <p className="text-sm text-muted-foreground">
-            Three Eagles Forge reflects the way ideas take shape here: through pressure,
-            constraint, experimentation, and repeated refinement. The forge is less about
-            polished presentation and more about the process of turning rough concepts into
-            something tested, usable, and real.
+      </Band>
+      <Band id="ai" title="Built with AI, reviewed by me" tone="white">
+        <div className="max-w-[42em] space-y-4">
+          <p>
+            Claude writes most of the code here. I choose what to build, set the limits, review the work and decide what ships.
+          </p>
+          <p>
+            Some agents also run on a schedule. <Link href="/portfolio/idea-forge" className="link">Idea Forge</Link> shows
+            three of them at work, including how often they agree with me.
           </p>
         </div>
-
-        <div className="flex justify-center md:justify-end">
-          <div className="relative h-40 w-40 overflow-hidden rounded-3xl border border-white/10 bg-card/80 shadow-lg shadow-black/40">
-            <Image
-              src="/images/logo.jpg"
-              alt="Three Eagles Forge logo"
-              fill
-              className="object-contain p-6"
-              priority
-            />
-          </div>
+      </Band>
+      <Band id="name" title="About the name" tone="navy">
+        <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
+          <p className="max-w-[34em] flex-[2_1_320px]">
+            A forge turns rough material into something useful through heat, pressure and repetition. Ideas take shape here
+            the same way.
+          </p>
+          <Image src="/brand/eagles-on-navy.svg" alt="The Three Eagles Forge mark" width={638} height={436} unoptimized className="h-auto w-52" />
         </div>
-      </section>
-
-      <ForgeActivity />
-    </div>
+      </Band>
+      <Band id="who" title="Who’s behind it">
+        <p className="max-w-[42em]">
+          I’m Paul, in Chicago. The best places to follow it are{" "}
+          <a href="https://x.com/3EF_Studio" className="link">X</a> and{" "}
+          <a href="https://github.com/3ef-studio" className="link">GitHub</a>.
+        </p>
+      </Band>
+    </>
   );
 }

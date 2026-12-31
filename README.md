@@ -1,6 +1,6 @@
 # 3EF Website
 
-The public website for **Three Eagles Forge (3EF)** — a personal project laboratory and engineering learning portfolio. It publishes writing, project case studies, and a parked domain-discovery newsletter experiment.
+The public website for **Three Eagles Forge (3EF)** — a personal project laboratory and engineering learning portfolio. It publishes project pages, a build log, lessons and writing, plus a parked domain-discovery newsletter experiment.
 
 See [`docs/PROJECT_STATE.md`](docs/PROJECT_STATE.md) for a current-state snapshot (purpose, canonical surfaces, integration status, known gaps) and [`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md) for what's actually wired up vs. historical/aspirational. If you're an AI agent working in this repo, read [`CLAUDE.md`](CLAUDE.md) first.
 
@@ -34,7 +34,10 @@ There is no test suite and no `typecheck` script — `pnpm build` is the correct
 
 - `app/` — routes (App Router)
 - `content/blog/*.mdx` — blog posts (Markdown with frontmatter)
-- `lib/portfolio.ts` — canonical project/case-study data (rendered by `/portfolio`)
+- `lib/portfolio.ts` — canonical project data (rendered by `/portfolio` and `/portfolio/[id]`)
+- `data/build-log.json` + `data/activity.json` + `lib/activity.ts` — build log entries and commit counts
+- `lib/lessons.ts` — lessons and the question behind each project (rendered by `/lessons`)
+- `app/fonts/` — self-hosted fonts, so builds need no network
 - `data/idea-forge/snapshot.json` + `lib/ideaForge.ts` — agent-written Idea Scout snapshot rendered by `/portfolio/idea-forge`
 - `data/idea-forge/links.json` — hand-edited: idea name → its site URL; an idea shows a link only when listed here
 - `data/dde/` — historical output from the (parked) Domain Discovery Engine newsletter pipeline

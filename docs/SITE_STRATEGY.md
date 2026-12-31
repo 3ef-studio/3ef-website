@@ -20,14 +20,14 @@ For how public content is organized (navigation, project depth, Writing, Build L
 - a startup studio
 - an AI-news/content machine
 - a resume-first portfolio
-- a publishing operation with a required cadence
+- a publishing operation with a required cadence (the build log is weekly only when there is something to say)
 
 Business outcomes are optional upside, never the reason a project exists.
 
 ## Primary audiences (ranked)
 
 1. **The author, as a durable record.** The site must hold up with zero visitors. This is the test every other decision is measured against.
-2. **Technically curious builders and practitioners.** The only external audience the site is designed *for*.
+2. **Technically curious builders and practitioners.** The external audience the site is designed *for*. Since 2026-12-31, earning a reputation with them by building in public is an explicit goal, not only a byproduct: the build log, lessons and project pages exist partly for that.
 3. **Peers, collaborators, and professional network.** Served as a byproduct of serving #2 well — not designed for directly.
 
 Not designed for: casual/general visitors, potential clients or leads, an "AI news" audience.

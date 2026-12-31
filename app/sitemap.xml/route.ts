@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAllPosts } from "@/lib/posts";
+import { portfolioSections, projectHref } from "@/lib/portfolio";
 import { SITE } from "@/lib/site";
 
 type UrlItem = {
@@ -15,7 +16,13 @@ export async function GET() {
   { loc: SITE.url, changefreq: "weekly", priority: "1.0" },
   { loc: `${SITE.url}/blog`, changefreq: "weekly", priority: "0.8" },
   { loc: `${SITE.url}/portfolio`, changefreq: "monthly", priority: "0.8" },
-  { loc: `${SITE.url}/portfolio/idea-forge`, changefreq: "weekly", priority: "0.7" },
+  ...portfolioSections.map((p) => ({
+    loc: `${SITE.url}${projectHref(p)}`,
+    changefreq: p.id === "idea-forge" ? "weekly" : "monthly",
+    priority: "0.7",
+  })),
+  { loc: `${SITE.url}/build-log`, changefreq: "weekly", priority: "0.8" },
+  { loc: `${SITE.url}/lessons`, changefreq: "monthly", priority: "0.7" },
   { loc: `${SITE.url}/about`, changefreq: "yearly", priority: "0.5" },
   ...posts.map((p) => ({
     loc: `${SITE.url}/blog/${p.slug}`,

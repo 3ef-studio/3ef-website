@@ -1,7 +1,6 @@
 export const SITE = {
-  name: "3EF Studio | Websites, AI Tools & Smart Upgrades",
+  name: "Three Eagles Forge",
   description:
-    "Three Eagles Forge Studio builds modern websites, AI tools, and agentic systems for founders and small businesses. Turning raw ideas into fast, scalable digital products.",
+    "A personal project lab. I build software with AI agents and show what happened: the projects, the commits behind them, and what each one taught me.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 };
-

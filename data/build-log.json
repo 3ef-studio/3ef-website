@@ -1,0 +1,88 @@
+{
+  "weeks": [
+    {
+      "start": "2026-12-28",
+      "entries": [
+        {
+          "project": "tell-meter",
+          "title": "Follow a live game, one play at a time",
+          "text": "The calculator sets up the next down from what just happened, and can log sportsbook prices beside each prediction.",
+          "learned": "The clock is still a guess. The free data can't fix that.",
+          "ref": "Pull request 4"
+        },
+        {
+          "project": "tell-meter",
+          "title": "Can it beat real odds?",
+          "text": "No affordable source of run or pass odds turned up. In a simulation against well-informed books, the model lost money.",
+          "learned": "A backtest against odds you invented can prove anything.",
+          "ref": "Pull request 3"
+        },
+        {
+          "project": "devkit",
+          "title": "An agent that finds my next tasks",
+          "text": "It reads my repos and files suggestions with evidence. A script stops it from approving its own ideas.",
+          "ref": "4 commits"
+        },
+        {
+          "project": "tell-meter",
+          "title": "From a plan to a working site in one day",
+          "text": "Three milestones: a model, a report for every game since 2022, and a season view.",
+          "learned": "Most single-game tells are luck. Every one now carries a label.",
+          "ref": "4 commits"
+        },
+        {
+          "project": "website",
+          "title": "Portfolio pages added to the sitemap",
+          "text": "Search engines can find them now. Idea Forge ideas can also link to their own sites.",
+          "ref": "Pull requests 7 and 8"
+        }
+      ]
+    },
+    {
+      "start": "2026-12-21",
+      "entries": [
+        {
+          "project": "idea-forge",
+          "title": "The agents get a public page",
+          "text": "Every number on it comes from a file the agents write. No model writes the page's words.",
+          "ref": "Pull request 54"
+        },
+        {
+          "project": "idea-forge",
+          "title": "Agents learn which communities are worth reading",
+          "text": "They pick, read and add forums, and keep score of what each one gave them.",
+          "ref": "Pull request 56"
+        }
+      ]
+    },
+    {
+      "start": "2026-12-14",
+      "entries": [
+        {
+          "project": "idea-forge",
+          "title": "An audit of my own agents",
+          "text": "A checker compared what the agents claimed with what they did. It caught all 25 mistakes planted to test it, plus real ones nobody had noticed.",
+          "learned": "\"Done\" has to mean delivered where the instructions say.",
+          "ref": "Pull request 49"
+        },
+        {
+          "project": "idea-forge",
+          "title": "Fixes for what the audit found",
+          "text": "Corrupted prices repaired, and new guards so the same mistakes get caught.",
+          "ref": "Pull request 50"
+        }
+      ]
+    },
+    {
+      "start": "2026-12-07",
+      "entries": [
+        {
+          "project": "idea-forge",
+          "title": "The agents get a second opinion",
+          "text": "A separate review agent argues with each batch of ideas before I see it.",
+          "ref": "Added December 8"
+        }
+      ]
+    }
+  ]
+}

@@ -1,38 +1,21 @@
 // components/Footer.tsx
 import Link from "next/link";
-import { Github, Twitter } from "lucide-react";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
+  const link = "inline-block py-2 hover:text-white hover:underline";
   return (
-    <footer className="border-t border-white/5">
-      <div className="mx-auto max-w-6xl px-4 py-10 grid gap-6 sm:grid-cols-2">
-        {/* Brand */}
-        <div className="text-sm text-muted-foreground">
-          © {year} Three Eagles Forge Studio
+    <footer className="bg-navy-deep text-mist">
+      <div className="wrap flex flex-wrap items-start justify-between gap-x-10 gap-y-4 py-8 text-[15px]">
+        <div className="space-y-1 py-2">
+          <p>Three Eagles Forge, a personal project lab in Chicago</p>
+          <p>Built with Claude, reviewed by Paul</p>
         </div>
-
-        {/* Social */}
-        <div className="flex items-center gap-4 sm:justify-end">
-          <Link
-            href="https://github.com/3ef-studio"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-white"
-          >
-            <Github className="h-4 w-4" /> GitHub
-          </Link>
-
-          <Link
-            href="https://twitter.com/3ef_studio"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-white"
-          >
-            <Twitter className="h-4 w-4" /> X / Twitter
-          </Link>
-        </div>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-7">
+          <Link href="/about" className={link}>About</Link>
+          <a href="https://x.com/3EF_Studio" className={link}>X</a>
+          <a href="https://github.com/3ef-studio" className={link}>GitHub</a>
+          <a href="/feed.xml" className={link}>RSS</a>
+        </nav>
       </div>
     </footer>
   );

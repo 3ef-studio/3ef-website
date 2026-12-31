@@ -1,131 +1,56 @@
 // app/blog/page.tsx
+import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllPosts } from "@/lib/posts";
+import { PageTop } from "@/components/ui-blocks";
+import { longDay } from "@/lib/activity";
+import { getAllPosts, type PostMeta } from "@/lib/posts";
 
-export const metadata = { title: "Blog — 3EF Studio" };
+export const metadata: Metadata = {
+  title: "Writing",
+  description: "Longer notes on building software with AI agents, side projects, and what didn’t work.",
+  alternates: { canonical: "/blog" },
+};
+
+// Posts from when 3EF was a website-audit business. Still true, but not what the site is about now.
+const isWebsitePost = (p: PostMeta) => p.tags?.includes("audit") ?? false;
+
+function PostList({ posts }: { posts: PostMeta[] }) {
+  return (
+    <ul>
+      {posts.map((p) => (
+        <li key={p.slug} className="flex flex-wrap gap-x-8 gap-y-1 border-t py-6">
+          <div className="flex-[0_0_150px] pt-1 text-[15px] text-slate">{longDay(p.date)}</div>
+          <div className="min-w-0 flex-[1_1_420px] max-sm:basis-full">
+            <h3 className="font-heading text-2xl font-semibold leading-tight">
+              <Link href={`/blog/${p.slug}`} className="underline decoration-sand-line underline-offset-4 hover:text-flame-text">{p.title}</Link>
+            </h3>
+            {p.summary && <p className="mt-1.5 max-w-[42em]">{p.summary}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function BlogPage() {
   const posts = getAllPosts();
-
-  // Manually curate 2–3 strong evergreen posts by slug
-  const recommendedSlugs = [
-    "what-3ef-is",
-    "why-small-biz-sites-underperform",
-  ];
-
-  const recommended = posts.filter((p) =>
-    recommendedSlugs.includes(p.slug)
-  );
-
-  const remaining = posts.filter(
-    (p) => !recommendedSlugs.includes(p.slug)
-  );
-
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 space-y-12">
-      {/* Header */}
-      <header className="space-y-3">
-        <h1 className="text-3xl font-semibold text-foreground">Writing</h1>
-        <p className="text-sm text-muted-foreground max-w-2xl">
-          Notes from the forge on agentic systems, website audits, and building
-          practical tools that ship and get used.
+    <>
+      <PageTop title="Writing" intro="Longer notes on building with AI agents, running side projects, and what didn’t work." />
+      <div className="wrap section-y space-y-16">
+        <section aria-labelledby="notes">
+          <h2 id="notes" className="h2 mb-6">Notes from building</h2>
+          <PostList posts={posts.filter((p) => !isWebsitePost(p))} />
+        </section>
+        <section aria-labelledby="websites">
+          <h2 id="websites" className="h2 mb-6">On small business websites</h2>
+          <PostList posts={posts.filter(isWebsitePost)} />
+        </section>
+        <p className="border-t pt-6 text-slate">
+          Looking for the domain newsletter? It’s parked, and the{" "}
+          <Link href="/newsletter/domains/archive" className="link">past issues</Link> are still here.
         </p>
-      </header>
-
-      <div className="grid gap-10 md:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]">
-        {/* -------- Main content -------- */}
-        <div className="space-y-10">
-          {/* Recommended */}
-          {recommended.length > 0 && (
-            <section className="space-y-4">
-              <h2 className="text-lg font-semibold text-foreground">
-                Start here
-              </h2>
-
-              <ul className="space-y-4">
-                {recommended.map((p) => (
-                  <li key={p.slug} className="rounded-2xl bg-card p-4 shadow-soft">
-                    <div className="text-xs text-muted-foreground">
-                      {new Date(p.date).toLocaleDateString()}
-                    </div>
-                    <Link
-                      href={`/blog/${p.slug}`}
-                      className="text-xl font-medium text-foreground hover:opacity-90"
-                    >
-                      {p.title}
-                    </Link>
-                    {p.summary && (
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {p.summary}
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {/* Latest */}
-          <section className="space-y-4">
-            <h2 className="text-lg font-semibold text-foreground">
-              Latest posts
-            </h2>
-
-            {remaining.length === 0 && (
-              <p className="text-sm text-muted-foreground">
-                No additional posts yet.
-              </p>
-            )}
-
-            {remaining.length > 0 && (
-              <ul className="space-y-4">
-                {remaining.map((p) => (
-                  <li
-                    key={p.slug}
-                    className="rounded-2xl bg-card p-4 shadow-soft"
-                  >
-                    <div className="text-xs text-muted-foreground">
-                      {new Date(p.date).toLocaleDateString()}
-                    </div>
-                    <Link
-                      href={`/blog/${p.slug}`}
-                      className="text-lg font-medium text-foreground hover:opacity-90"
-                    >
-                      {p.title}
-                    </Link>
-                    {p.summary && (
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {p.summary}
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </div>
-
-        {/* -------- Sidebar -------- */}
-        <aside className="space-y-4">
-          <div className="rounded-2xl bg-card p-4 shadow-soft">
-            <h2 className="text-sm font-semibold text-foreground">
-              Domain Discovery Engine
-            </h2>
-            <p className="mt-2 text-xs text-muted-foreground">
-              A parked newsletter experiment that scored brandable domains
-              weekly. Past issues are still viewable.
-            </p>
-            <Link
-              href="/newsletter/domains"
-              className="mt-3 inline-block text-xs font-medium text-muted-foreground underline-offset-2 transition hover:text-accent hover:underline"
-            >
-              View archive →
-            </Link>
-          </div>
-
-         
-        </aside>
       </div>
-    </div>
+    </>
   );
 }
