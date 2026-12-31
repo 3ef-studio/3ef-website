@@ -36,6 +36,7 @@ There is no test suite and no `typecheck` script — `pnpm build` is the correct
 - `content/blog/*.mdx` — blog posts (Markdown with frontmatter)
 - `lib/portfolio.ts` — canonical project/case-study data (rendered by `/portfolio`)
 - `data/idea-forge/snapshot.json` + `lib/ideaForge.ts` — agent-written Idea Scout snapshot rendered by `/portfolio/idea-forge`
+- `data/idea-forge/links.json` — hand-edited: idea name → its site URL; an idea shows a link only when listed here
 - `data/dde/` — historical output from the (parked) Domain Discovery Engine newsletter pipeline
 - `docs/` — living documentation; `docs/history/` holds superseded, historical-only material
 
