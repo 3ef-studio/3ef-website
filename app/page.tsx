@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import ActivityLanes from "@/components/ActivityLanes";
+import { CollapsibleSection } from "@/components/Collapse";
 import { getBuildLog, longDay, projectName, shortDay } from "@/lib/activity";
 import { QUESTIONS } from "@/lib/lessons";
 import { portfolioSections, projectHref } from "@/lib/portfolio";
@@ -66,21 +67,24 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section aria-labelledby="questions" className="bg-teal text-white">
-        <div className="wrap section-y">
-          <h2 id="questions" className="h2 max-w-[18em]">Every project started with a question</h2>
-          <ul className="mt-9 grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-x-8 gap-y-9">
-            {QUESTIONS.filter((q) => q.homeAnswer).map((q) => (
-              <li key={q.question} className="border-t-[3px] border-white pt-3.5">
-                <div className="text-[15px]">{q.project}, {q.when}</div>
-                <h3 className="h3 mb-2 mt-1.5">{q.question}</h3>
-                <p>{q.homeAnswer}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-9"><Link href="/lessons" className="font-bold underline underline-offset-2">See what I learned from each one</Link></p>
-        </div>
-      </section>
+      <CollapsibleSection
+        id="questions"
+        title="Every project started with a question"
+        className="bg-teal text-white"
+        innerClassName="wrap section-y"
+        headingClassName="h2 max-md:!text-2xl md:max-w-[18em]"
+      >
+        <ul className="mt-9 grid max-md:mt-5 grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-x-8 gap-y-9">
+          {QUESTIONS.filter((q) => q.homeAnswer).map((q) => (
+            <li key={q.question} className="border-t-[3px] border-white pt-3.5">
+              <div className="text-[15px]">{q.project}, {q.when}</div>
+              <h3 className="h3 mb-2 mt-1.5">{q.question}</h3>
+              <p>{q.homeAnswer}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-9"><Link href="/lessons" className="font-bold underline underline-offset-2">See what I learned from each one</Link></p>
+      </CollapsibleSection>
 
       {featured?.cover && (
         <section aria-labelledby="featured" className="wrap section-y flex flex-wrap items-center gap-x-14 gap-y-8">

@@ -84,6 +84,8 @@ Plausible Analytics was removed (deliberately, no replacement implemented) — s
 
 The 2026-12-31 redesign gave the site a paper theme led by the logo's three eagles: navy, teal, orange and cream, with Saira headings and Public Sans text. Idea Forge and the domain newsletter keep the original dark theme through `components/DarkSurface.tsx`; their pages were not changed. Fonts are self-hosted in `app/fonts/`. The site header and footer are shared by every page.
 
+On phones, long sections start closed and open with a tap (`components/Collapse.tsx`). On project pages, `OPEN_ON_PHONES` in `app/portfolio/[id]/page.tsx` lists the ones that start open. The content is always in the HTML, wider screens show everything, and a link to a closed section opens it.
+
 Screenshots of Cosmo, Home Advisor and Story Forge (`public/images/projects/`) were taken from the real apps with made-up data. Keep it that way: never use real names, budgets or usage figures.
 
 ## Current project phase

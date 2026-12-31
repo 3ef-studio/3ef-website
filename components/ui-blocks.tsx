@@ -3,6 +3,7 @@
 // Small shared pieces for the paper pages.
 
 import Link from "next/link";
+import { CollapsibleSection } from "@/components/Collapse";
 
 /** Navy page top with the h1 and one intro line. Sits flush under the header. */
 export function PageTop({ title, intro, children }: { title: string; intro: React.ReactNode; children?: React.ReactNode }) {
@@ -32,26 +33,47 @@ export function Tags({ items, dark = false }: { items: string[]; dark?: boolean 
   );
 }
 
-/** A band with its heading in a left column and content on the right. */
+/** A band with its heading in a left column and content on the right. With `fold`, it starts closed on phones. */
 export function Band({
   id,
   title,
   tone = "paper",
+  fold = false,
   children,
 }: {
   id: string;
   title: string;
   tone?: "paper" | "white" | "navy" | "teal";
+  fold?: boolean;
   children: React.ReactNode;
 }) {
   const tones = { paper: "", white: "bg-white", navy: "bg-navy text-cream", teal: "bg-teal text-white" };
+  const layout = "wrap section-y flex flex-wrap gap-x-16 gap-y-5";
+  const column = "min-w-0 flex-[1_1_260px]";
+  const size = "h2 !text-[clamp(28px,3.2vw,40px)]";
+  const content = "min-w-0 flex-[2.4_1_520px] max-md:basis-full";
+  if (fold) {
+    return (
+      <CollapsibleSection
+        id={id}
+        title={title}
+        className={`${tones[tone]} max-md:border-t`}
+        innerClassName={layout}
+        headClassName={`${column} max-md:basis-full`}
+        headingClassName={`${size} max-md:!text-2xl`}
+        contentClassName={content}
+      >
+        {children}
+      </CollapsibleSection>
+    );
+  }
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={tones[tone]}>
-      <div className="wrap section-y flex flex-wrap gap-x-16 gap-y-5">
-        <h2 id={`${id}-title`} className="h2 min-w-0 flex-[1_1_260px] !text-[clamp(28px,3.2vw,40px)]">
+      <div className={layout}>
+        <h2 id={`${id}-title`} className={`${size} ${column}`}>
           {title}
         </h2>
-        <div className="min-w-0 flex-[2.4_1_520px] max-sm:basis-full">{children}</div>
+        <div className={content}>{children}</div>
       </div>
     </section>
   );

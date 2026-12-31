@@ -17,6 +17,9 @@ type Props = { params: Promise<{ id: string }> };
 
 const pages = portfolioSections.filter((p) => p.id !== "idea-forge");
 
+// The rest start closed on phones, so a page reads in about three screens.
+const OPEN_ON_PHONES = new Set(["about", "results", "visuals", "lessons"]);
+
 export const dynamicParams = false;
 export const generateStaticParams = () => pages.map(({ id }) => ({ id }));
 
@@ -181,7 +184,7 @@ export default async function ProjectPage({ params }: Props) {
         </nav>
       </div>
       {sections.map((s) => (
-        <Band key={s.id} id={s.id} title={s.title} tone={s.tone}>{s.body}</Band>
+        <Band key={s.id} id={s.id} title={s.title} tone={s.tone} fold={!OPEN_ON_PHONES.has(s.id)}>{s.body}</Band>
       ))}
     </>
   );
