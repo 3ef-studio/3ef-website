@@ -10,17 +10,20 @@ This is a snapshot, not a roadmap. It does not list planned work.
 
 This is a change from the site's original framing (Oct 2025 – early 2026), which positioned it as "3EF Studio," a consulting/services business for small-business website audits and upgrades. That framing was deliberately retired; see `docs/history/` for the earlier phase and Mission 1/2 archaeology for how the transition was identified.
 
-The durable strategy behind that purpose — audiences, project-selection philosophy, lifecycle, and learning-objective framework — is now codified in `docs/SITE_STRATEGY.md`. How that strategy translates into site structure — information architecture, project presentation depth, Writing, and the deferred Build Log — is codified in `docs/CONTENT_MODEL.md`. This file does not repeat that content; it only tracks what has actually been *implemented* against it.
+The durable strategy behind that purpose — audiences, project-selection philosophy, lifecycle, and learning-objective framework — is now codified in `docs/SITE_STRATEGY.md`. How that strategy translates into site structure — information architecture, project presentation depth, Writing, and the Build Log — is codified in `docs/CONTENT_MODEL.md`. This file does not repeat that content; it only tracks what has actually been *implemented* against it.
 
 ## Canonical public surfaces
 
 | Route | Role |
 |---|---|
-| `/` | Home — current work highlights, latest posts, newsletter signup |
-| `/about` | Site/studio framing + "Forge in Motion" activity feed |
+| `/` | Home — commit activity, latest build log entries, project questions, newest project, latest posts |
+| `/build-log` | Weekly record of merged work, with a project filter |
+| `/lessons` | Lessons that changed how the work is done, and the question behind each project |
+| `/about` | What the lab is and how it works |
 | `/blog`, `/blog/[slug]` | Writing — the canonical content/publishing surface. Route stays `/blog`; public nav label is "Writing" (changed in Mission 4A). |
-| `/portfolio` | Canonical project showcase (case studies) |
-| `/portfolio/idea-forge` | Idea Forge: live status page for the Idea Scout agents, rendered from an agent-written snapshot. The site's first per-project page. |
+| `/portfolio` | Canonical project showcase: cards for current and earlier work, rows for small tools. Old anchors (`/portfolio#veilmark`) still work. |
+| `/portfolio/[id]` | One page per project except Idea Forge |
+| `/portfolio/idea-forge` | Idea Forge: live status page for the Idea Scout agents, rendered from an agent-written snapshot. |
 | `/newsletter/domains`, `/domains/[slug]`, `/domains/archive` | DDE weekly newsletter (parked project — see below) |
 | `/newsletter/confirm*` | Double opt-in email verification flow |
 
@@ -29,9 +32,11 @@ Everything else that previously existed (`/consulting`, `/products`, `/projects`
 ## Canonical content model
 
 - **Writing** lives in `content/blog/*.mdx`, rendered through `lib/posts.ts` + `lib/markdown.ts` (gray-matter frontmatter, remark/rehype to HTML). This is the only active content pipeline.
-- **Projects** are represented in exactly one place: the hand-authored `lib/portfolio.ts` array, rendered by `/portfolio`. This is canonical.
+- **Projects** are represented in exactly one place: the hand-authored `lib/portfolio.ts` array, rendered by `/portfolio` and `/portfolio/[id]`. This is canonical.
+- **Build log** entries (`data/build-log.json`) and commit counts (`data/activity.json`) are plain data files checked at build time by `lib/activity.ts`. Both are edited by hand today.
+- **Lessons** live in `lib/lessons.ts`.
 - There is **no longer a second project/product data model.** `data/products.json`, `data/projects.json`, and their supporting `lib`/`types`/component files were removed in Mission 2 — they duplicated `/portfolio` with different shapes and had drifted out of sync with it.
-- The *target* model for how projects should be represented (presentation tiers/depth, e.g. flagship vs. small-tool vs. historical) is now defined in `docs/CONTENT_MODEL.md`. **It has not been implemented** — `lib/portfolio.ts`'s schema, `/portfolio`'s rendering, and its existing entries are unchanged since Mission 2 and do not yet reflect the tiered model. Do not assume the tiering exists in code.
+- Presentation depth (`docs/CONTENT_MODEL.md`) is implemented by the `placement` field in `lib/portfolio.ts` (`main`, `earlier`, `bench`). Every project gets a page; sections with no content are skipped.
 
 ## DDE (Domain Discovery Engine) status: **PARKED / HISTORICAL**
 
@@ -40,8 +45,7 @@ DDE was the most actively developed feature in this repo's recent history (weekl
 - The newsletter routes, subscription flow, and all historical run data under `data/dde/` are preserved as-is.
 - No further investment, extension, or "improvement" of the DDE workflow should happen without an explicit decision to un-park it.
 - The DDE generation/scoring pipeline itself lives in a separate, external repository; this site only renders and emails artifacts that pipeline produces.
-- Mission 4A softened DDE's *promotional* placement outside its own route tree — the `/blog` sidebar card now reads as a parked/archive link rather than a live promo (no styling-as-CTA), and the Header nav label change (see below) removed the "Blog" label DDE content used to sit under. No DDE data, functionality, routes, or historical content were touched.
-- The homepage "Current work" section still presents DDE as one of three active tracks. Mission 4A deliberately did **not** touch this — removing or reframing it would require a homepage content/layout decision that was judged to be a redesign call, not a placement fix, and was out of scope. It remains open for a future mission.
+- The home page no longer lists DDE as active work. It appears under earlier projects on `/portfolio`, marked parked, and `/blog` has one line pointing to past issues.
 - How (or whether) DDE should be presented publicly beyond the above is deferred to a future site positioning/IA mission.
 
 ## Active integrations (see `docs/INTEGRATIONS.md` for full detail)
@@ -64,8 +68,8 @@ Plausible Analytics was removed (deliberately, no replacement implemented) — s
 ## Known parked / historical functionality
 
 - **DDE newsletter** — parked, see above. Preserved, not extended.
-- **"Forge in Motion" commit feed** (`/about`, backed by `/api/forge` and `data/recent_commits.json`) — populated by `scripts/build_recent_commits.sh`, a manually-run local script hardcoded to the author's machine paths (`$HOME/dev/3ef/...`). It cannot run in CI/Vercel and is not automated. Treat this data as manually refreshed and potentially stale; do not automate or reengineer it without an explicit decision. The approved-in-principle Build Log (see `docs/CONTENT_MODEL.md`) may eventually replace this, but Build Log remains **deferred and unimplemented** — no route, schema, or automation exists for it.
-- **`data/backlog.json`** — a hand-maintained backlog surfaced on `/about`, functioning as the site's real "what's in progress" list (distinct from, and more current than, the archived `docs/history/TODO_NEXT.md`).
+- **Home page signup form** — removed until people can unsubscribe. `components/NewsletterForm.tsx` and `/api/subscribe` are unchanged, and the DDE pages still use their own form.
+- **"Forge in Motion" feed** — removed, with `/api/forge`, `data/backlog.json`, `data/recent_commits.json` and `scripts/build_recent_commits.sh`. The build log replaces it.
 
 ## Known technical gaps
 
@@ -76,10 +80,12 @@ Plausible Analytics was removed (deliberately, no replacement implemented) — s
 - Next.js is on 16.5.3 (React 19.2.9), upgraded 2026-12-29; all known Next.js advisories are closed. Seven moderate advisories remain in transitive dependencies, none applicable to the deployed site. See `docs/SECURITY_ADVISORIES.md`.
 - `config/context.yml` documents design tokens by hand with no generation link to `tailwind.config.cjs`/`globals.css` — the two must be kept in sync manually.
 
+## Design
+
+The 2026-12-31 redesign gave the site a paper theme led by the logo's three eagles: navy, teal, orange and cream, with Saira headings and Public Sans text. Idea Forge and the domain newsletter keep the original dark theme through `components/DarkSurface.tsx`; their pages were not changed. Fonts are self-hosted in `app/fonts/`. The site header and footer are shared by every page.
+
+Screenshots of Cosmo, Home Advisor and Story Forge (`public/images/projects/`) were taken from the real apps with made-up data. Keep it that way: never use real names, budgets or usage figures.
+
 ## Current project phase
 
-**Strategy codified, minimal IA alignment complete (Mission 4A).** Mission 3 produced the site's strategy (purpose, audiences, project-selection philosophy, lifecycle, information architecture, project-depth model); Mission 4A turned that into durable documentation (`docs/SITE_STRATEGY.md`, `docs/CONTENT_MODEL.md`) and made only the smallest low-risk alignment changes: the `/blog` nav label now reads "Writing," a stale empty Footer placeholder from Mission 2 was removed, and the DDE promo card on `/blog` was softened to reflect its parked status. No portfolio redesign, no schema change, no flagship project population (Cosmo, Story Forge), no VeilMark rewrite, no Build Log implementation, and no homepage copy changes have been made — all remain deferred.
-
-## Immediate next major initiative
-
-Project-level archaeology and content preparation for the flagship projects not yet represented on the site — Story Forge and VeilMark are the likely next candidates (see Mission 3/4A reports for reasoning). That work, followed by the actual portfolio content/schema update, dedicated project pages, homepage repositioning copy, Build Log implementation, and an eventual visual refresh, has not started and this document should not be read as pre-deciding any of it.
+**Redesigned (2026-12-31).** Every current project has a page, and the build log and lessons are live. Not built: an agent that drafts build log entries and refreshes commit counts. That is a separate, unapproved piece of work.

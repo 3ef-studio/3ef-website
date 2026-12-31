@@ -1,0 +1,63 @@
+---
+title: "I audited my own AI agents. They were wrong in ways nobody noticed."
+date: "2026-12-31"
+summary: "My scheduled agents reported success every week. I checked their claims against the evidence, and found work saved where nobody would look, a rule broken every time, and a price that had turned into a file path."
+tags: ["agents", "AI", "build-in-public", "idea-forge"]
+status: published
+---
+
+I run three AI agents on a schedule. Together they're called [Idea Forge](/portfolio/idea-forge). Every week they look for project ideas, argue about them, and write plans for the ones I pick.
+
+Every run ended with a tidy summary: what it searched, what it wrote, what it finished. The summaries looked right, so I trusted them.
+
+In December I decided to check.
+
+## The question
+
+Can you tell whether an agent did its job without running the job again?
+
+Rerunning proves little. You get a second answer, not the truth about the first one. So the rules of the audit were simple:
+
+- An agent's own report is a claim. It never counts as evidence.
+- Evidence is what the agent can't quietly rewrite: the commits, the issues it posted, and the recorded list of every tool it used.
+- Each run is judged by the instructions that existed on the day it ran.
+
+## What turned up
+
+**Work delivered to the wrong place.** One agent revised a plan, said it was finished, and linked to it. But the commit sat on a side branch that never got merged. The official copy of the plan was still the old one.
+
+**A rule broken every time.** Revised plans were supposed to stay about the same length or get shorter. Both revisions I checked got longer. The plan grew 46% in two rounds, and nothing flagged it.
+
+**Budgets and counts that were off.** One run went over its limit on page fetches. Some of the totals in the summaries didn't match what the agent had actually done.
+
+**A price that became a file path.** My favorite. A note in the "verified evidence" file said a service cost about `/bin/bash.95` per vendor each month. The real price was `$0.95`. A shell command had read `$0` as "the name of this program" and swapped it in. The file was labeled verified, and it stayed that way for days.
+
+None of this was dramatic. The agents weren't making up results. They were making the small mistakes a rushed person makes, then writing a confident summary on top.
+
+## Checking the checker
+
+A checker that finds nothing might be broken, so I had 25 mistakes planted on purpose. It caught all 25.
+
+It also raised three false alarms on real runs. All three came from one rule I had written badly. That was useful too: if a script can't tell what a rule means, an agent probably can't either.
+
+The best surprise was how little of this needed AI. A plain script could check about 79% of the claims. Only the research facts, the other 21%, needed judgment.
+
+## What I changed
+
+- **Done means delivered.** Work counts as finished only when it's where the instructions say it goes, and the agent has to look before saying so.
+- **Scripts check what scripts can check.** Budgets, counts, links and corrupted text all get checked by code now.
+- **I'm careful with the word "enforced".** If a script refuses to allow something, it's enforced. If I only told the agent, it's an instruction, and instructions get missed.
+
+## What this doesn't prove
+
+It was one audit, of my own small system, on one day. The audit was also run by an AI agent, which is why the evidence had to come from records it couldn't edit. And with only the commits and issues to go on, about 18% of the requirements couldn't be judged at all. On the one run where I still had the recorded tool calls, that gap closed.
+
+## If you run agents
+
+Pick one finished run and check three things by hand:
+
+1. Is the output where it's supposed to be?
+2. Do the numbers in the summary match what happened?
+3. Is there a rule you've never once seen it report breaking?
+
+The third one is where I'd look first.

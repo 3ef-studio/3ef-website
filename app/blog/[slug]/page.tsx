@@ -9,6 +9,7 @@ import {
   getPostMeta,
   resolvePostFile,
 } from "@/lib/posts";
+import { longDay } from "@/lib/activity";
 import { markdownToHtml } from "@/lib/markdown";
 
 export async function generateStaticParams() {
@@ -21,22 +22,24 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  if (!slug) return { title: "Post — 3EF Studio", description: "" };
+  if (!slug) return { title: "Post", description: "" };
 
   try {
     const meta = getPostMeta(slug);
     return {
-      title: `${meta.title} — 3EF Studio`,
+      title: meta.title,
       description: meta.summary ?? "",
+      alternates: { canonical: `/blog/${slug}` },
       openGraph: {
+        type: "article",
         title: meta.title,
         description: meta.summary ?? "",
         url: `/blog/${slug}`,
-        ...(meta.image ? { images: [{ url: meta.image }] } : {}),
+        images: [{ url: meta.image && meta.image !== "/images/logo.jpg" ? meta.image : "/og-image.png" }],
       },
     };
   } catch {
-    return { title: "Post — 3EF Studio", description: "" };
+    return { title: "Post", description: "" };
   }
 }
 
@@ -54,78 +57,45 @@ export default async function PostPage({
   const raw = fs.readFileSync(file, "utf8");
   const { content, data } = matter(raw);
   const html = await markdownToHtml(content);
+  // Older posts use the logo as a stand-in image. The header already shows it.
+  const image = data.image && data.image !== "/images/logo.jpg" ? (data.image as string) : null;
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-12 space-y-12">
-      {/* Header */}
-      <header className="space-y-3 max-w-2xl">
-        <Link
-          href="/blog"
-          className="text-xs text-muted-foreground hover:text-accent transition"
-        >
-          ← Back to writing
-        </Link>
-
-        <h1 className="text-3xl font-semibold">
-          {(data.title as string) ?? slug}
-        </h1>
-
-        {data.date && (
-          <p className="text-sm text-muted-foreground">
-            {new Date(data.date as string).toLocaleDateString()}
+    <article>
+      <header className="bg-navy text-cream">
+        <div className="wrap pb-[clamp(36px,5vw,60px)] pt-[clamp(24px,4vw,48px)]">
+          <p className="text-[15px] text-mist">
+            <Link href="/blog" className="hover:text-white hover:underline">Writing</Link>
+            {data.date ? ` / ${longDay(data.date as string)}` : null}
           </p>
-        )}
-
-        {data.summary && (
-          <p className="text-muted-foreground">
-            {data.summary as string}
-          </p>
-        )}
+          <h1 className="h1 mt-4 max-w-[18em] !text-[clamp(34px,4.6vw,56px)]">{(data.title as string) ?? slug}</h1>
+          {data.summary && <p className="mt-[18px] max-w-[38em] text-[19px] text-mist">{data.summary as string}</p>}
+        </div>
       </header>
 
-      {/* Content */}
-      <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] items-start">
-        <div className="prose prose-invert max-w-none">
-          <div dangerouslySetInnerHTML={{ __html: html }} />
-        </div>
-
-        {(data.image as string | undefined) && (
-          <aside className="sticky top-24 self-start rounded-2xl overflow-hidden border border-white/5 bg-card">
+      <div className={`wrap section-y grid items-start gap-10 ${image ? "md:grid-cols-[minmax(0,1fr)_minmax(240px,340px)]" : ""}`}>
+        <div className="prose prose-lg max-w-[42rem]" dangerouslySetInnerHTML={{ __html: html }} />
+        {image && (
+          <aside className="overflow-hidden rounded-lg md:sticky md:top-8">
             <Image
-              src={data.image as string}
-              alt={
-                (data.imageAlt as string) ??
-                (data.title as string) ??
-                slug
-              }
-              width={1400}
-              height={936}
-              className="w-full h-auto object-cover aspect-[3/4]"
-              sizes="(min-width: 768px) 420px, 100vw"
+              src={image}
+              alt={(data.imageAlt as string) ?? (data.title as string) ?? slug}
+              width={680}
+              height={906}
+              className="aspect-[3/4] h-auto w-full object-cover"
+              sizes="(min-width: 768px) 340px, 100vw"
             />
           </aside>
         )}
       </div>
 
-      {/* Continue exploring */}
-      <section className="rounded-2xl border border-border bg-background p-6 space-y-4">
-        <h2 className="text-lg font-semibold">Continue exploring</h2>
-
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-          <Link
-            href="/blog"
-            className="text-sm font-medium text-accent hover:brightness-110 transition"
-          >
-            More writing →
-          </Link>
-          <Link
-            href="/portfolio"
-            className="text-sm text-muted-foreground hover:text-accent transition"
-          >
-            View projects →
-          </Link>
+      <nav aria-label="Keep reading" className="bg-white">
+        <div className="wrap flex flex-wrap gap-x-8 py-8">
+          <Link href="/blog" className="link py-2">More writing</Link>
+          <Link href="/lessons" className="link py-2">Lessons</Link>
+          <Link href="/portfolio" className="link py-2">Projects</Link>
         </div>
-      </section>
+      </nav>
     </article>
   );
 }

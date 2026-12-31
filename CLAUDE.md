@@ -18,16 +18,17 @@ Next.js 16 (App Router) / React 19 / TypeScript / Tailwind 3 + shadcn-style UI p
 ## Canonical content locations
 
 - **Writing/blog:** `content/blog/*.mdx` (Markdown with frontmatter, not JSX-in-MDX), rendered via `lib/posts.ts` + `lib/markdown.ts`.
-- **Project showcase:** `lib/portfolio.ts` — a single hand-authored TypeScript array, rendered by `/portfolio`. This is the **only** canonical project data model.
-- **Design tokens:** `config/context.yml` documents brand colors/fonts/radii by hand; it is **not read by any code** (no YAML parser dependency) and must be kept in sync manually with `tailwind.config.cjs`/`app/globals.css`.
+- **Project showcase:** `lib/portfolio.ts` — a single hand-authored TypeScript array, rendered by `/portfolio` (cards) and `/portfolio/[id]` (one page per project). This is the **only** canonical project data model.
+- **Build log:** `data/build-log.json` (hand-reviewed entries) and `data/activity.json` (commit counts), checked by `lib/activity.ts`, rendered on `/`, `/build-log` and project pages. Nothing from a private repo goes in without the owner's approval. See `docs/CONTENT_MODEL.md`.
+- **Lessons:** `lib/lessons.ts`, rendered by `/lessons` and `/`.
+- **Design tokens:** `config/context.yml` documents brand colors/fonts/radii by hand (two themes: paper by default, and the original dark theme through `components/DarkSurface.tsx`); it is **not read by any code** (no YAML parser dependency) and must be kept in sync manually with `tailwind.config.cjs`/`app/globals.css`.
 - **Idea Forge data:** `data/idea-forge/snapshot.json`, rendered by `/portfolio/idea-forge` via `lib/ideaForge.ts`. Agent-owned pipeline output from the Idea Scout repo: don't hand-edit it; change its shape only together with the schema in `lib/ideaForge.ts` and Idea Scout's publisher. See `docs/IDEA_FORGE_DESIGN.md`. Links to an idea's own site are hand-edited in `data/idea-forge/links.json`.
-- **Backlog:** `data/backlog.json`, surfaced on `/about` via `/api/forge`. This is the real, currently-updated backlog — `docs/history/TODO_NEXT.md` is not.
 
 Do not create a second project/product data model alongside `lib/portfolio.ts` (one existed before — `data/products.json` / `data/projects.json` — and was removed in Mission 2 for having drifted out of sync). If a task seems to call for one, stop and ask.
 
 ## Active vs. parked systems
 
-- **Active:** blog, `/portfolio`, `/portfolio/idea-forge`, DDE newsletter subscribe/confirm flow.
+- **Active:** blog, `/portfolio`, `/portfolio/[id]`, `/portfolio/idea-forge`, `/build-log`, `/lessons`, DDE newsletter subscribe/confirm flow.
 - **Removed:** Plausible Analytics — deliberately removed with no replacement implemented. The site currently has no analytics/tracking of any kind; don't assume one exists or add one without being asked.
 - **Parked (preserve, do not extend):** the DDE (Domain Discovery Engine) newsletter and all its historical run data under `data/dde/`. Treat it as read-only external pipeline output. Do not "improve" or refactor DDE-related code without an explicit request — see `docs/PROJECT_STATE.md`.
 - **Removed (Mission 2):** `/consulting`, `/api/lead`, `/products`, `/projects`, `/labs`, `/sandbox/product-test`, and their exclusive supporting code. Recoverable from git history; do not resurrect without explicit instruction.

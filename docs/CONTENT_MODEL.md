@@ -9,22 +9,25 @@ Intended top-level public model:
 - **Home**
 - **Projects**
 - **Writing**
-- **Build Log** *(deferred — see below)*
-- **About**
+- **Build Log**
+- **Lessons**
+- **About** *(linked from the footer)*
 
 | Section | Purpose | Content type | Update frequency |
 |---|---|---|---|
 | Home | Front door — states the purpose, surfaces current/flagship highlights, routes elsewhere | Sparse, curated | Rare |
 | Projects | The durable, current state of the body of work | Structured (status, problem, stack, learnings) | Event-driven — when a project's status or learnings change |
 | Writing | Reflection and deep dives | Long-form, dated, immutable once published | Irregular, no cadence |
-| Build Log | Terse chronological record of activity | Short, dated entries | Opportunistic |
+| Build Log | Terse chronological record of merged work | Short, dated entries | Weekly when there is something to say |
+| Lessons | What changed in how the work is done, and which project taught it | Short, evergreen | Rare |
 | About | Why the lab exists and how the work is approached | Static prose | Rare |
 
-### Distinguishing the four content sections
+### Distinguishing the content sections
 
 - **Projects** = what the project *is* / its current durable state (evergreen, edited in place)
 - **Writing** = what has been learned or understood deeply enough to explain (dated, immutable, may reference a project)
 - **Build Log** = what happened, briefly and chronologically (terse; may later be referenced by a Writing piece or a Projects update, but is neither)
+- **Lessons** = a change in how the work is done, in three sentences. No change, no lesson
 - **About** = why the lab exists and how the work is approached generally — never project-specific
 
 If a piece of content doesn't clearly land in exactly one of these, that's a signal it's being force-fit.
@@ -45,7 +48,7 @@ The canonical project data source remains a single structure (currently `lib/por
 
 Tier indicates warranted presentation depth, not project quality or importance. A small parked tool is not a lesser project — it's a project that warrants a shorter writeup.
 
-Dedicated per-project pages are not implemented yet. This model is written so that adding them later (for flagship projects especially) does not require redesigning the underlying data source again.
+Every project has a page at `/portfolio/[id]`, built from the same data. Its depth follows from how much there is to say: sections with no content are skipped. `/portfolio` shows three sizes, set by `placement`: `main` (large cards), `earlier` (small cards) and `bench` (rows).
 
 ## Writing strategy
 
@@ -61,11 +64,15 @@ Writing is selective and may include:
 
 No publishing cadence is required or implied. Substantive engineering work may generate a Writing piece when there is something genuinely worth capturing — this is a byproduct of doing the work, not an obligation attached to it.
 
-## Build Log — deferred, not implemented
+## Build log
 
-The Build Log concept is approved in principle: a lightweight, chronological surface for terse updates that don't warrant a full Writing piece (a milestone, a decision, a project start/stop, a short learning from a small investigation).
+Live at `/build-log` since the 2026-12-31 redesign. A lightweight, weekly record of merged work.
 
-**Status: DEFERRED / NOT IMPLEMENTED.** No route, content model, automation, or publishing pipeline exists for it. Deliberately so — it's easy to overbuild this before there's real material and a settled cadence for it. When it is implemented, it must not become an automatic byproduct of every internal mission or session — see the workflow note below.
+- **Entries** are in `data/build-log.json`, grouped by the Monday that starts the week. Each has a project, a plain-language title, one or two sentences, a reference (a pull request or commit count) and an optional `learned` line.
+- **Commit counts** are in `data/activity.json`, per project by month and per week overall. `through` says which day they run to. Update both sets together.
+- **Write for someone who doesn't know the project.** Say what changed and why it matters. Skip routine maintenance.
+- **The owner reviews every entry.** Nothing from a private repository appears without approval. Leave out names, security findings and usage figures.
+- `lib/activity.ts` checks both files, so a bad edit fails the build instead of reaching the site.
 
 ## Relationship between internal engineering work and public content (conceptual)
 
