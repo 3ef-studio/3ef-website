@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { CollapsibleSection } from "@/components/Collapse";
 import { useState } from "react";
 import type { LogWeek } from "@/lib/activity";
 
@@ -27,39 +28,45 @@ export default function BuildLogWeeks({ weeks, projects }: { weeks: LogWeek[]; p
           </button>
         ))}
       </div>
-      {shown.map((w) => (
-        <section key={w.start} className="mt-11 flex flex-wrap gap-x-12 gap-y-3.5 border-t-[3px] border-ink pt-[18px]">
-          <div className="min-w-0 flex-[1_1_200px]">
-            <h2 className="font-heading text-[25px] font-bold leading-tight">{w.label}</h2>
-            {w.commits != null && <p className="mt-1.5 text-[15px] text-slate">{w.commits} commits in all repos</p>}
-          </div>
-          <div className="flex min-w-0 flex-[4_1_520px] flex-col gap-[30px] max-sm:basis-full">
-            {w.entries.map((e) => (
-              <article key={e.title}>
-                <div className="flex flex-wrap gap-x-3.5 text-[15px]">
-                  {e.project === "website" ? (
-                    <span className="font-bold text-navy-mid">{names.get(e.project)}</span>
-                  ) : (
-                    <Link
-                      href={`/portfolio/${e.project}`}
-                      className={`font-bold underline-offset-2 hover:underline ${e.project === "idea-forge" ? "text-flame-text" : "text-teal-dark"}`}
-                    >
-                      {names.get(e.project)}
-                    </Link>
-                  )}
-                  <span className="text-slate">{e.ref}</span>
-                </div>
-                <h3 className="mb-1 mt-0.5 font-heading text-2xl font-semibold leading-tight">{e.title}</h3>
-                <p className="max-w-[40em]">{e.text}</p>
-                {e.learned && (
-                  <p className="mt-3 max-w-[38em] rounded-md bg-white px-4 py-3">
-                    <strong className="text-teal-dark">Learned:</strong> {e.learned}
-                  </p>
+      {shown.map((w, i) => (
+        <CollapsibleSection
+          // A new key per filter, so choosing a project opens its weeks
+          key={`${w.start}-${selected}`}
+          id={`week-${w.start}`}
+          title={w.label}
+          defaultOpen={i === 0 || selected !== null}
+          className="mt-11 border-t-[3px] border-ink max-md:mt-5"
+          innerClassName="flex flex-wrap gap-x-12 gap-y-3.5 pt-[18px]"
+          headClassName="min-w-0 flex-[1_1_200px] max-md:basis-full"
+          headingClassName="font-heading text-[25px] font-bold leading-tight"
+          note={w.commits != null && <p className="text-[15px] text-slate md:mt-1.5">{w.commits} commits in all repos</p>}
+          contentClassName="flex min-w-0 flex-[4_1_520px] flex-col gap-[30px] max-md:basis-full"
+        >
+          {w.entries.map((e) => (
+            <article key={e.title}>
+              <div className="flex flex-wrap gap-x-3.5 text-[15px]">
+                {e.project === "website" ? (
+                  <span className="font-bold text-navy-mid">{names.get(e.project)}</span>
+                ) : (
+                  <Link
+                    href={`/portfolio/${e.project}`}
+                    className={`font-bold underline-offset-2 hover:underline ${e.project === "idea-forge" ? "text-flame-text" : "text-teal-dark"}`}
+                  >
+                    {names.get(e.project)}
+                  </Link>
                 )}
-              </article>
-            ))}
-          </div>
-        </section>
+                <span className="text-slate">{e.ref}</span>
+              </div>
+              <h3 className="mb-1 mt-0.5 font-heading text-2xl font-semibold leading-tight">{e.title}</h3>
+              <p className="max-w-[40em]">{e.text}</p>
+              {e.learned && (
+                <p className="mt-3 max-w-[38em] rounded-md bg-white px-4 py-3">
+                  <strong className="text-teal-dark">Learned:</strong> {e.learned}
+                </p>
+              )}
+            </article>
+          ))}
+        </CollapsibleSection>
       ))}
     </div>
   );

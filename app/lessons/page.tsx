@@ -1,5 +1,6 @@
 // app/lessons/page.tsx
 import type { Metadata } from "next";
+import { CollapsibleSection } from "@/components/Collapse";
 import { PageTop } from "@/components/ui-blocks";
 import { LESSONS, QUESTIONS } from "@/lib/lessons";
 
@@ -30,24 +31,27 @@ export default function LessonsPage() {
           </article>
         ))}
       </div>
-      <section aria-labelledby="path" className="bg-navy-deep text-cream">
-        <div className="wrap section-y">
-          <h2 id="path" className="h2">The path so far</h2>
-          <p className="mb-7 mt-3 max-w-[36em] text-mist">The question behind each project, and the short answer.</p>
-          <ol>
-            {QUESTIONS.map((q) => (
-              <li key={q.question} className="flex flex-wrap gap-x-8 gap-y-1 border-t border-[#34546D] py-5">
-                <div className="flex-[0_0_140px] font-bold text-teal-pale">{q.when}</div>
-                <div className="min-w-0 flex-[2_1_340px] max-sm:basis-full">
-                  <h3 className="h3">{q.question}</h3>
-                  <p className="mt-0.5 text-mist">{q.project}</p>
-                </div>
-                <p className="min-w-0 flex-[1.4_1_260px]">{q.answer}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <CollapsibleSection
+        id="path"
+        title="The path so far"
+        className="bg-navy-deep text-cream"
+        innerClassName="wrap section-y"
+        headingClassName="h2 max-md:!text-2xl"
+      >
+        <p className="mb-7 mt-3 max-w-[36em] text-mist">The question behind each project, and the short answer.</p>
+        <ol>
+          {QUESTIONS.map((q) => (
+            <li key={q.question} className="flex flex-wrap gap-x-8 gap-y-1 border-t border-[#34546D] py-5">
+              <div className="flex-[0_0_140px] font-bold text-teal-pale">{q.when}</div>
+              <div className="min-w-0 flex-[2_1_340px] max-sm:basis-full">
+                <h3 className="h3">{q.question}</h3>
+                <p className="mt-0.5 text-mist">{q.project}</p>
+              </div>
+              <p className="min-w-0 flex-[1.4_1_260px]">{q.answer}</p>
+            </li>
+          ))}
+        </ol>
+      </CollapsibleSection>
     </>
   );
 }

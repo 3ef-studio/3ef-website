@@ -98,6 +98,8 @@
   .h2 { @apply text-balance font-heading font-bold; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.08; }
   .h3 { @apply font-heading font-semibold; font-size: 23px; line-height: 1.2; }
   .link { @apply font-bold text-teal-dark underline underline-offset-2 hover:text-flame-text; }
+  /* Closed sections (components/Collapse.tsx): hidden on phones only, and only when a tap can open them */
+  @media (max-width: 767px) and (scripting: enabled) { .fold { display: none !important; } }
   .btn { @apply inline-flex min-h-12 items-center rounded-md px-[22px] py-[11px] font-bold transition-colors; }
   .btn-flame { @apply bg-flame text-[#0B2236] hover:bg-flame-pale; }
   .btn-ghost { @apply border-2 border-navy-line text-cream hover:border-cream; }

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PortfolioVisual } from "@/components/idea-forge/PortfolioVisual";
+import { CollapsibleDetails, CollapsibleSection } from "@/components/Collapse";
 import { PageTop, Tags } from "@/components/ui-blocks";
 import { getIdeaForgeSnapshot } from "@/lib/ideaForge";
 import { portfolioSections, projectHref, type PortfolioSection } from "@/lib/portfolio";
@@ -55,11 +56,15 @@ function MainCard({ project: p, priority }: { project: PortfolioSection; priorit
           <h2 className="font-heading text-[clamp(32px,3.4vw,42px)] font-bold leading-[1.05]">{p.name}</h2>
           <p className="mt-2 text-[19px] leading-[1.45]">{p.blurb}</p>
         </div>
-        <Tags items={p.cardStack ?? p.techStack} />
-        <dl className="grid gap-3.5">
-          {p.objective && <Fact label="Learning objective">{p.objective}</Fact>}
-          {p.nextStep && <Fact label="Next step">{p.nextStep}</Fact>}
-        </dl>
+        <CollapsibleDetails label="Tech, objective and next step">
+          <div className="space-y-[18px] max-md:pb-2 max-md:pt-1">
+            <Tags items={p.cardStack ?? p.techStack} />
+            <dl className="grid gap-3.5">
+              {p.objective && <Fact label="Learning objective">{p.objective}</Fact>}
+              {p.nextStep && <Fact label="Next step">{p.nextStep}</Fact>}
+            </dl>
+          </div>
+        </CollapsibleDetails>
         <Link href={projectHref(p)} className="link mt-auto py-2.5">
           {p.name}: {p.id === "idea-forge" ? "see the agents live" : "full details"}
         </Link>
@@ -97,12 +102,24 @@ export default function PortfolioPage() {
       <div className="wrap grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-6 pt-[clamp(32px,4vw,52px)]">
         {placed("main").map((p, i) => <MainCard key={p.id} project={p} priority={i === 0} />)}
       </div>
-      <section aria-labelledby="earlier" className="wrap pt-[clamp(48px,6vw,80px)]">
-        <h2 id="earlier" className="h2 mb-6">Client work and earlier projects</h2>
+      <CollapsibleSection
+        id="earlier"
+        title="Client work and earlier projects"
+        className="max-md:mt-8 max-md:border-t"
+        innerClassName="wrap pt-[clamp(48px,6vw,80px)] max-md:py-3"
+        headingClassName="h2 max-md:!text-2xl md:mb-6"
+        contentClassName="max-md:pb-6 max-md:pt-3"
+      >
         <div className="flex flex-wrap gap-5">{placed("earlier").map((p) => <SmallCard key={p.id} project={p} />)}</div>
-      </section>
-      <section aria-labelledby="bench" className="wrap pb-[clamp(48px,6vw,84px)] pt-[clamp(48px,6vw,72px)]">
-        <h2 id="bench" className="h2 mb-[22px]">Also on the bench</h2>
+      </CollapsibleSection>
+      <CollapsibleSection
+        id="bench"
+        title="Also on the bench"
+        className="max-md:mb-10 max-md:border-y"
+        innerClassName="wrap pb-[clamp(48px,6vw,84px)] pt-[clamp(48px,6vw,72px)] max-md:py-3"
+        headingClassName="h2 max-md:!text-2xl md:mb-[22px]"
+        contentClassName="max-md:pt-3"
+      >
         <ul>
           {placed("bench").map((p) => (
             <li key={p.id} id={p.id} className="flex flex-wrap items-baseline gap-x-8 gap-y-0.5 border-t py-[17px]">
@@ -117,7 +134,7 @@ export default function PortfolioPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </CollapsibleSection>
     </>
   );
 }
