@@ -2,7 +2,8 @@
 //
 // Idea Forge: a live view of the Idea Scout agents. Every number, name, dot, bar
 // and chart comes from data/idea-forge/snapshot.json, which the Idea Scout publish
-// pass updates weekly. Prose here is hand-written, so keep it true for any
+// pass updates weekly. Links to an idea's own site are hand-edited in
+// data/idea-forge/links.json. Prose here is hand-written, so keep it true for any
 // snapshot: state a finding only when it is computed. See docs/IDEA_FORGE_DESIGN.md.
 
 import type { Metadata } from "next";
@@ -15,6 +16,7 @@ import {
   changesByDay,
   formatDay,
   getIdeaForgeSnapshot,
+  getIdeaLinks,
   inFirstPerson,
   snapshotAgeDays,
   STALE_AFTER_DAYS,
@@ -65,7 +67,23 @@ function Heading({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-function RefinedPlan({ plan }: { plan: Plan }) {
+/** Link to an idea's own site; renders nothing unless one is configured. */
+function SiteLink({ name, href }: { name: string; href?: string }) {
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-block self-start py-1 text-[0.9375rem] font-medium text-accent hover:underline"
+    >
+      Visit {name} <span aria-hidden="true">↗</span>
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+function RefinedPlan({ plan, href }: { plan: Plan; href?: string }) {
   const cold = plan.recommendation === "no-go";
   return (
     <article
@@ -76,6 +94,7 @@ function RefinedPlan({ plan }: { plan: Plan }) {
         <h3 className="text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{plan.name}</h3>
       </div>
       <p className={`text-[1.0625rem] ${cold ? "text-muted-foreground" : "text-[#ecd9cf]"}`}>{plan.pitch}</p>
+      <SiteLink name={plan.name} href={href} />
       <div className="mt-auto flex flex-wrap justify-between gap-x-5 gap-y-1 pt-2 text-[0.9375rem]">
         <strong className={`font-semibold ${cold ? "" : "text-[#ffb37e]"}`}>
           {plan.recommendation ? REC_LABEL[plan.recommendation] : "Refined"}
@@ -89,7 +108,7 @@ function RefinedPlan({ plan }: { plan: Plan }) {
   );
 }
 
-function PlanList({ plans }: { plans: Plan[] }) {
+function PlanList({ plans, links }: { plans: Plan[]; links: Map<string, string> }) {
   return (
     <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {plans.map((p) => (
@@ -100,6 +119,7 @@ function PlanList({ plans }: { plans: Plan[] }) {
           </div>
           <p className="text-[0.9375rem] text-muted-foreground">{p.pitch}</p>
           <p className="text-sm text-[#93a1b5]">Planned {formatDay(p.planned)}</p>
+          <SiteLink name={p.name} href={links.get(p.name)} />
         </article>
       ))}
     </div>
@@ -141,6 +161,7 @@ function StatPanel({ title, stats, children }: { title: string; stats: [React.Re
 
 export default function IdeaForgePage() {
   const s = getIdeaForgeSnapshot();
+  const links = getIdeaLinks(s.plans);
   const age = snapshotAgeDays(s);
   const run = s.latest_run;
 
@@ -260,18 +281,18 @@ export default function IdeaForgePage() {
           {refined.length > 0 && (
             <div className="grid gap-5 md:grid-cols-2">
               {refined.map((p) => (
-                <RefinedPlan key={p.name} plan={p} />
+                <RefinedPlan key={p.name} plan={p} href={links.get(p.name)} />
               ))}
             </div>
           )}
-          {planned.length > 0 && <PlanList plans={planned.slice(0, PLANS_SHOWN)} />}
+          {planned.length > 0 && <PlanList plans={planned.slice(0, PLANS_SHOWN)} links={links} />}
           {planned.length > PLANS_SHOWN && (
             <details>
               <summary className="cursor-pointer font-medium text-accent">
                 {plural(planned.length - PLANS_SHOWN, "older plan")}
               </summary>
               <div className="pt-8">
-                <PlanList plans={planned.slice(PLANS_SHOWN)} />
+                <PlanList plans={planned.slice(PLANS_SHOWN)} links={links} />
               </div>
             </details>
           )}

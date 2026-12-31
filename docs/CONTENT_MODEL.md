@@ -90,6 +90,6 @@ Human review applies to the **extractor**, not to each update:
 
 - The page renders only a snapshot file (`data/idea-forge/snapshot.json`) produced by a deterministic script in the Idea Scout repository, which copies an explicit allowlist of fields. No LLM writes the page's public text; prose on the page is hand-written in the page itself.
 - Changes to the allowlist, the snapshot schema or the page go through a pull request the owner reviews. Snapshot updates within that reviewed shape publish without per-update review.
-- Disclosure is limited to aggregates, the agent roster, and the names and one-line pitches of planned ideas. Owner comments, inbox notes, budget figures, source links and unplanned ideas are never published.
+- Disclosure is limited to aggregates, the agent roster, and the names and one-line pitches of planned ideas. An idea may also link to its own public site, from the hand-edited `data/idea-forge/links.json`. Owner comments, inbox notes, budget figures, source links and unplanned ideas are never published.
 
 This exception does not extend to any other automated surface. Build Log, Writing and Projects entries remain human-reviewed extractions as described above.

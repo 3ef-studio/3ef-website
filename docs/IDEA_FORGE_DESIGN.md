@@ -75,6 +75,7 @@ experiments/*      ─┘                                 │
 ### Website side (PR to 3ef-website, MEDIUM: new route)
 
 - `data/idea-forge/snapshot.json`: a hand-made seed first, then agent-owned. Treated like `data/dde/`: read-only pipeline output.
+- `data/idea-forge/links.json` (added 2026-12-30): hand-edited, never touched by the publish pass. Maps an idea's name, exactly as shown, to its site's https URL. An idea with no entry shows no link; an invalid URL fails the build; a name matching no plan only warns.
 - `lib/ideaForge.ts`: zod schema and loader. An invalid snapshot throws at build, so Vercel keeps the last good deployment.
 - `app/portfolio/idea-forge/page.tsx`: static server component. Static prose (intro, how the loop works) lives in the page; everything numeric or per-run comes from the snapshot.
 - `lib/portfolio.ts`: an optional `detailUrl` field (approved 2026-12-21) and an Idea Scout entry with `detailUrl: "/portfolio/idea-forge"`. `PortfolioClient.tsx` renders it as a same-tab link.

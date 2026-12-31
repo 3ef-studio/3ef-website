@@ -7,6 +7,7 @@
 // deployment and the last good one stays live.
 
 import { z } from "zod";
+import rawLinks from "@/data/idea-forge/links.json";
 import raw from "@/data/idea-forge/snapshot.json";
 
 const rate = z.number().min(0).max(1);
@@ -132,6 +133,26 @@ export function getIdeaForgeSnapshot(): IdeaForgeSnapshot {
     );
   }
   return parsed.data;
+}
+
+// Hand-edited, unlike the snapshot: the plan's name exactly as the page shows it → its site.
+const linksSchema = z.record(z.string(), z.url({ protocol: /^https$/ }));
+
+/**
+ * Site links by plan name, from data/idea-forge/links.json. An invalid URL fails
+ * the build; a name with no matching plan only warns, so an agent renaming or
+ * dropping an idea can't block a publish.
+ */
+export function getIdeaLinks(plans: IdeaForgeSnapshot["plans"]): Map<string, string> {
+  const parsed = linksSchema.safeParse(rawLinks);
+  if (!parsed.success) {
+    throw new Error(`data/idea-forge/links.json is invalid:\n${z.prettifyError(parsed.error)}`);
+  }
+  const links = new Map(Object.entries(parsed.data));
+  for (const name of links.keys()) {
+    if (!plans.some((p) => p.name === name)) console.warn(`data/idea-forge/links.json: no plan named "${name}"`);
+  }
+  return links;
 }
 
 /** Days between the snapshot's generation time and `now`. */
